@@ -1465,6 +1465,10 @@
     let restPollTimer = null;
     let isSavingMerchants = false;
     let lastMerchantSaveAt = 0;
+    let isSavingHistory = false;
+    let lastHistorySaveAt = 0;
+    let lastHistoryWriteUpdatedAt = '';
+    let historySaveSeq = 0;
 
     const LOCAL_MERCHANTS_KEY = 'paypulse_merchants_order_v12c';
     const LOCAL_HISTORY_KEY = 'paypulse_history_v12c';
@@ -1689,35 +1693,101 @@
         });
     }
 
+    function extractHistoryFromCloud(data) {
+      if (!data || typeof data !== 'object') return null;
+      if (Array.isArray(data.list)) return data.list;
+      // Firebase RTDB drops empty arrays, so an empty history is written with empty: true.
+      if (data.empty === true) return [];
+      // Nodes cleared by older builds may only contain updatedAt with no list key.
+      if (data.updatedAt && !Object.prototype.hasOwnProperty.call(data, 'list')) return [];
+      return null;
+    }
+
+    function shouldAcceptCloudHistory(data, fromRest = false) {
+      if (!data || typeof data !== 'object') return false;
+      const incomingUpdatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
+      // While our own history write is in flight, ignore every snapshot except our local echo.
+      if (isSavingHistory && incomingUpdatedAt !== lastHistoryWriteUpdatedAt) return false;
+      // Never let a stale snapshot/poll that predates our own write resurrect old logs.
+      if (incomingUpdatedAt && lastHistoryWriteUpdatedAt && incomingUpdatedAt < lastHistoryWriteUpdatedAt) {
+        return false;
+      }
+      if (!incomingUpdatedAt && (isSavingHistory || Date.now() - lastHistorySaveAt < 3000)) {
+        return false;
+      }
+      // REST polls started before a clear can land just after the PUT; ignore them briefly.
+      if (fromRest && Date.now() - lastHistorySaveAt < 3000 && incomingUpdatedAt !== lastHistoryWriteUpdatedAt) {
+        return false;
+      }
+      return true;
+    }
+
+    function applyCloudHistory(data, fromRest = false) {
+      if (!shouldAcceptCloudHistory(data, fromRest)) return false;
+      const list = extractHistoryFromCloud(data);
+      if (list === null) return false;
+      const incomingUpdatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
+      historyLogs = list;
+      if (incomingUpdatedAt) lastHistoryWriteUpdatedAt = incomingUpdatedAt;
+      try {
+        localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
+      } catch (e) {}
+      renderHistory();
+      updateTodayTotal();
+      updateFilteredUpiEarningsCard();
+      refreshCreditAccountModal();
+      populateHistoryUpiFilter();
+      if (!document.getElementById('filteredEarningsDetailsModal')?.classList.contains('hidden')) {
+        renderCompactTransactionList();
+      }
+      return true;
+    }
+
     function saveHistory(logs) {
       historyLogs = Array.isArray(logs) ? logs : [];
+      const updatedAt = new Date().toISOString();
+      const payload = {
+        list: historyLogs,
+        empty: historyLogs.length === 0,
+        updatedAt
+      };
+      lastHistoryWriteUpdatedAt = updatedAt;
+      lastHistorySaveAt = Date.now();
+      const seq = ++historySaveSeq;
+      isSavingHistory = true;
       try {
         localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
       } catch (e) {}
       refreshCreditAccountModal();
 
       updateCloudStatusUI('Syncing...', true);
+      const finishSaving = () => {
+        if (seq === historySaveSeq) isSavingHistory = false;
+      };
+
       if (useRestFallback || !currentUser) {
         fetch(`${RTDB_URL}/artifacts/${appId}/public/data/history.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ list: historyLogs, updatedAt: new Date().toISOString() })
+          body: JSON.stringify(payload)
         })
           .then((res) => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
             updateCloudStatusUI('Synced ✓', true);
           })
-          .catch(() => updateCloudStatusUI('Local Saved', false));
+          .catch(() => updateCloudStatusUI('Local Saved', false))
+          .finally(finishSaving);
         return;
       }
 
       const dbRef = ref(db, `artifacts/${appId}/public/data/history`);
-      set(dbRef, { list: historyLogs, updatedAt: new Date().toISOString() })
+      set(dbRef, payload)
         .then(() => updateCloudStatusUI('Synced ✓', true))
         .catch(() => {
           useRestFallback = true;
           saveHistory(historyLogs);
-        });
+        })
+        .finally(finishSaving);
     }
 
     function loadHistory() {
@@ -3669,6 +3739,10 @@
       renderHistory();
       updateTodayTotal();
       updateFilteredUpiEarningsCard();
+      populateHistoryUpiFilter();
+      if (!document.getElementById('filteredEarningsDetailsModal')?.classList.contains('hidden')) {
+        renderCompactTransactionList();
+      }
       closeClearHistoryModal();
       showToast(refundedLogs > 0 ? '🗑️ History cleared & credit balances refunded' : '🗑️ Transaction history cleared');
     };
@@ -4065,17 +4139,7 @@
 
         if (hRes.ok) {
           const hData = await hRes.json();
-          if (hData && Array.isArray(hData.list)) {
-            historyLogs = hData.list;
-            try {
-              localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
-            } catch (e) {}
-            renderHistory();
-            updateTodayTotal();
-            updateFilteredUpiEarningsCard();
-            refreshCreditAccountModal();
-            populateHistoryUpiFilter();
-          }
+          applyCloudHistory(hData, true);
         }
 
         if (sRes.ok) {
@@ -4137,17 +4201,8 @@
 
       if (unsubHistory) unsubHistory();
       unsubHistory = onValue(historyRef, (snapshot) => {
-        if (snapshot.exists() && Array.isArray(snapshot.val().list)) {
-          historyLogs = snapshot.val().list;
-          try {
-            localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
-          } catch (e) {}
-          renderHistory();
-          updateTodayTotal();
-          updateFilteredUpiEarningsCard();
-          refreshCreditAccountModal();
-          populateHistoryUpiFilter();
-        }
+        if (!snapshot.exists()) return;
+        applyCloudHistory(snapshot.val());
       }, () => {});
 
       onValue(settingsRef, (snapshot) => {
