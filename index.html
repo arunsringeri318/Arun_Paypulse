@@ -1468,7 +1468,9 @@
     let isSavingHistory = false;
     let lastHistorySaveAt = 0;
     let lastHistoryWriteUpdatedAt = '';
-    let historySaveSeq = 0;
+    let pendingHistoryPayload = null;
+    let historySaveInFlight = false;
+    let historyRetryTimer = null;
 
     const LOCAL_MERCHANTS_KEY = 'paypulse_merchants_order_v12c';
     const LOCAL_HISTORY_KEY = 'paypulse_history_v12c';
@@ -1743,9 +1745,73 @@
       return true;
     }
 
+    async function flushHistorySaveQueue() {
+      if (historySaveInFlight) return;
+      if (!pendingHistoryPayload) {
+        isSavingHistory = false;
+        return;
+      }
+      const payload = pendingHistoryPayload;
+      pendingHistoryPayload = null;
+      historySaveInFlight = true;
+      isSavingHistory = true;
+      let ok = false;
+
+      try {
+        if (useRestFallback || !currentUser) {
+          const res = await fetch(`${RTDB_URL}/artifacts/${appId}/public/data/history.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          try {
+            await set(ref(db, `artifacts/${appId}/public/data/history`), payload);
+          } catch (sdkErr) {
+            useRestFallback = true;
+            const res = await fetch(`${RTDB_URL}/artifacts/${appId}/public/data/history.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+          }
+        }
+        ok = true;
+      } catch (err) {
+        // Requeue the failed payload only if no newer local state replaced it.
+        if (!pendingHistoryPayload) pendingHistoryPayload = payload;
+      } finally {
+        historySaveInFlight = false;
+        if (pendingHistoryPayload) {
+          isSavingHistory = true;
+          if (ok) {
+            // A newer state was saved while this write was in flight: send it now, in order.
+            flushHistorySaveQueue();
+          } else {
+            updateCloudStatusUI('Local Saved', false);
+            if (!historyRetryTimer) {
+              historyRetryTimer = setTimeout(() => {
+                historyRetryTimer = null;
+                flushHistorySaveQueue();
+              }, 3000);
+            }
+          }
+        } else {
+          isSavingHistory = false;
+          if (ok) updateCloudStatusUI('Synced ✓', true);
+        }
+      }
+    }
+
     function saveHistory(logs) {
       historyLogs = Array.isArray(logs) ? logs : [];
-      const updatedAt = new Date().toISOString();
+      let updatedAt = new Date().toISOString();
+      if (lastHistoryWriteUpdatedAt && updatedAt <= lastHistoryWriteUpdatedAt) {
+        const lastMs = Date.parse(lastHistoryWriteUpdatedAt);
+        updatedAt = new Date((Number.isFinite(lastMs) ? lastMs : Date.now()) + 1).toISOString();
+      }
       const payload = {
         list: historyLogs,
         empty: historyLogs.length === 0,
@@ -1753,41 +1819,19 @@
       };
       lastHistoryWriteUpdatedAt = updatedAt;
       lastHistorySaveAt = Date.now();
-      const seq = ++historySaveSeq;
+      pendingHistoryPayload = payload;
       isSavingHistory = true;
+      if (historyRetryTimer) {
+        clearTimeout(historyRetryTimer);
+        historyRetryTimer = null;
+      }
       try {
         localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
       } catch (e) {}
       refreshCreditAccountModal();
 
       updateCloudStatusUI('Syncing...', true);
-      const finishSaving = () => {
-        if (seq === historySaveSeq) isSavingHistory = false;
-      };
-
-      if (useRestFallback || !currentUser) {
-        fetch(`${RTDB_URL}/artifacts/${appId}/public/data/history.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        })
-          .then((res) => {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            updateCloudStatusUI('Synced ✓', true);
-          })
-          .catch(() => updateCloudStatusUI('Local Saved', false))
-          .finally(finishSaving);
-        return;
-      }
-
-      const dbRef = ref(db, `artifacts/${appId}/public/data/history`);
-      set(dbRef, payload)
-        .then(() => updateCloudStatusUI('Synced ✓', true))
-        .catch(() => {
-          useRestFallback = true;
-          saveHistory(historyLogs);
-        })
-        .finally(finishSaving);
+      if (!historySaveInFlight) flushHistorySaveQueue();
     }
 
     function loadHistory() {
