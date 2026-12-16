@@ -2151,8 +2151,8 @@
         const safeId = escapeHtml(m.id);
         return `
           <div role="button" tabindex="0" onclick="openCreditAccountModal('${safeId}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openCreditAccountModal('${safeId}');}" class="credit-account-card snap-start shrink-0 w-[158px] text-left p-2.5 rounded-2xl border active:scale-[0.98] cursor-pointer relative" style="background-color: ${isSelected ? 'var(--active-payee-bg)' : 'var(--bg-card-sub)'}; border-color: ${isSelected ? 'var(--accent-primary)' : 'var(--border-color)'};" title="View credit details for ${escapeHtml(m.name)}" aria-label="View credit details for ${escapeHtml(m.name)}">
-            <div class="flex items-center gap-2 min-w-0 pr-6">
-              <div class="w-8 h-8 rounded-xl bg-gradient-to-br ${grad} text-white font-black text-[10px] flex items-center justify-center shrink-0 border shadow-sm">
+            <div class="flex items-center gap-1.5 min-w-0 pr-6">
+              <div class="w-4 h-4 rounded-md bg-gradient-to-br ${grad} text-white font-black text-[7px] flex items-center justify-center shrink-0 border shadow-sm">
                 ${escapeHtml(getInitials(m.name))}
               </div>
               <div class="min-w-0">
