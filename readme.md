@@ -28,7 +28,7 @@
 - **Bulk Operations & Backups**:
   - Add single or bulk payees via comma-separated lines (`UPI_ID, Business Name, Phone`).
   - Import and export payee lists in `.json` or `.csv` formats.
-- **UPI Credit Accounts**: Credit balances live on each payee account. QR generation deducts the amount from the active account (negative balances are allowed), and a red 3-dots sort button on the credit strip sorts tiles by Default Order, Recently Deducted, Credit High→Low, Credit Low→High, Name A→Z / Z→A, or UPI ID A→Z. Clicking a credit tile opens details, deduction history, an Add Credit top-up, and an Edit Balance option. The balance can also be set to any exact value (including negative) from the pencil icon on each credit tile or the Edit button in the details dialog.
+- **UPI Credit Accounts**: Credit balances live on each payee account. QR generation deducts the amount from the active account (negative balances are allowed), and a red 3-dots sort button on the credit strip sorts tiles by Default Order, Recently Deducted, Credit High→Low, Credit Low→High, Name A→Z / Z→A, or UPI ID A→Z. Clicking a credit tile opens details, deduction history, an Add Credit top-up, and an Edit Balance option. The balance can also be set to any exact value (including negative) from the pencil icon on each credit tile or the Edit button in the details dialog. A ₹ icon under the pencil jumps straight to the terminal's Quick Entry number pad with that payee selected.
 
 ### 📊 Live Earnings Analytics & Transaction Logs
 - **Live Today's Earnings Banner**: Real-time calculation of total generated collections for the current day.
