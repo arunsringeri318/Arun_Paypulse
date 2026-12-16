@@ -241,6 +241,20 @@
     .broadcast-text {
       color: #991b1b;
     }
+
+    .credit-strip {
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .credit-account-card {
+      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .credit-account-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -8px rgba(79, 70, 229, 0.35);
+    }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-300 antialiased pb-10">
@@ -251,22 +265,22 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       
       <!-- Brand Logo & Header Titles -->
-      <div class="flex items-center gap-3 text-left">
+      <div class="flex items-center gap-2 sm:gap-3 text-left min-w-0">
         <div class="w-10 h-10 rounded-2xl p-2 bg-white/95 dark:bg-slate-900 border border-white/20 shadow-md flex items-center justify-center shrink-0">
           <img src="https://cdn-icons-png.flaticon.com/512/2313/2313039.png" alt="Paypulse Logo" class="w-full h-full object-contain">
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-black tracking-tight leading-none text-white">
-              Paypulse <span class="text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white ml-1">v12c</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <h1 class="text-sm sm:text-lg font-black tracking-tight leading-none text-white whitespace-nowrap">
+              Paypulse <span class="text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white ml-1">v12c</span>
             </h1>
           </div>
-          <p class="text-[10px] sm:text-[11px] opacity-80 mt-0.5">Instant UPI Payment QR Terminal</p>
+          <p class="text-[10px] sm:text-[11px] opacity-80 mt-0.5 truncate">Instant UPI Payment QR Terminal</p>
         </div>
       </div>
 
       <!-- Controls Right Corner -->
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <!-- Cloud Sync Status Icon Button -->
         <button onclick="openCloudBackupModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center relative transition shadow-sm border border-white/15" style="background-color: var(--dots-btn-bg); color: var(--dots-btn-icon);" title="Cloud Backup & Sync Status">
           <span id="headerCloudDot" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
@@ -274,79 +288,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
           </svg>
         </button>
-
-        <!-- Palette Theme Dropdown Button -->
-        <div class="relative" id="themeMenuWrapper">
-          <button onclick="toggleThemeMenu()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center transition shadow-sm" style="background-color: var(--theme-btn-bg); color: var(--theme-btn-icon);" title="Select Theme">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
-              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
-              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
-              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
-              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.75 1.7-1.67 0-.42-.16-.8-.43-1.09-.27-.29-.43-.69-.43-1.11 0-.92.75-1.67 1.67-1.67H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
-            </svg>
-          </button>
-
-          <!-- Theme Palette Menu -->
-          <div id="themeMenuDropdown" class="hidden absolute right-0 mt-2 w-60 theme-card-bg backdrop-blur-xl border rounded-2xl shadow-2xl z-50 p-2 space-y-1.5 transition-all duration-150 transform opacity-0 scale-95" style="color: var(--text-main);">
-            <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider opacity-60">Themes Palette</div>
-            
-            <button onclick="setTheme('sapphire'); closeThemeMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-slate-900 border-indigo-500/40">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs">💎</span>
-                <div>
-                  <div class="text-xs font-bold text-white">Royal Sapphire</div>
-                  <div class="text-[9px] text-indigo-300">Midnight Indigo</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-bold text-indigo-400 theme-indicator" id="theme-indicator-sapphire"></span>
-            </button>
-
-            <button onclick="setTheme('platinum'); closeThemeMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-slate-100 border-slate-300">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs">🛡️</span>
-                <div>
-                  <div class="text-xs font-bold text-slate-900">Platinum Executive</div>
-                  <div class="text-[9px] text-slate-600">Light Indigo POS</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-bold text-blue-600 theme-indicator" id="theme-indicator-platinum"></span>
-            </button>
-
-            <button onclick="setTheme('gold'); closeThemeMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-neutral-950 border-amber-500/40">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs">👑</span>
-                <div>
-                  <div class="text-xs font-bold text-amber-100">Imperial Gold</div>
-                  <div class="text-[9px] text-amber-400">Obsidian & Gold</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-bold text-amber-400 theme-indicator" id="theme-indicator-gold"></span>
-            </button>
-
-            <button onclick="setTheme('emerald'); closeThemeMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-emerald-950 border-emerald-500/40">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs">💚</span>
-                <div>
-                  <div class="text-xs font-bold text-emerald-100">Regal Emerald</div>
-                  <div class="text-[9px] text-emerald-300">Deep Jade</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-bold text-emerald-400 theme-indicator" id="theme-indicator-emerald"></span>
-            </button>
-
-            <button onclick="setTheme('burgundy'); closeThemeMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-rose-950 border-rose-500/40">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs">🍷</span>
-                <div>
-                  <div class="text-xs font-bold text-rose-100">Crown Burgundy</div>
-                  <div class="text-[9px] text-rose-300">Velvet Wine</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-bold text-rose-400 theme-indicator" id="theme-indicator-burgundy"></span>
-            </button>
-          </div>
-        </div>
 
         <!-- 3-Dots System Menu Button -->
         <div class="relative" id="systemMenuWrapper">
@@ -357,7 +298,8 @@
           </button>
 
           <!-- 3-Dots Dropdown Options -->
-          <div id="systemMenuDropdown" class="hidden absolute right-0 mt-2 w-56 theme-card-bg backdrop-blur-xl border rounded-2xl shadow-2xl z-50 py-1.5 transition-all duration-150 transform opacity-0 scale-95" style="color: var(--text-main);">
+          <div id="systemMenuDropdown" class="hidden absolute right-0 mt-2 w-64 max-h-[calc(100vh-5rem)] overflow-y-auto theme-card-bg backdrop-blur-xl border rounded-2xl shadow-2xl z-50 py-1.5 transition-all duration-150 transform opacity-0 scale-95" style="color: var(--text-main);">
+            <div id="systemMenuMain">
             <button onclick="triggerPwaInstall()" class="w-full px-3.5 py-2.5 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition flex items-center gap-2.5 text-left">
               <div class="w-6 h-6 rounded-lg p-1 flex items-center justify-center shrink-0" style="background-color: var(--badge-bg);">
                 <img src="https://cdn-icons-png.flaticon.com/512/2313/2313039.png" alt="Install Icon" class="w-full h-full object-contain">
@@ -366,6 +308,23 @@
                 <span id="pwaInstallTitle" class="block leading-tight">Install App</span>
                 <span id="pwaInstallSub" class="text-[9px] opacity-60 font-normal">Add to Home Screen</span>
               </div>
+            </button>
+
+            <button type="button" onclick="openSystemThemesPanel()" class="w-full px-3.5 py-2 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition flex items-center gap-2.5 text-left" title="Choose a theme palette">
+              <svg class="w-4 h-4 theme-accent-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.75 1.7-1.67 0-.42-.16-.8-.43-1.09-.27-.29-.43-.69-.43-1.11 0-.92.75-1.67 1.67-1.67H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+              </svg>
+              <span class="flex flex-col min-w-0 flex-1">
+                <span class="leading-tight">Theme Palette</span>
+                <span id="themeMenuCurrentLabel" class="text-[9px] opacity-60 font-normal truncate">Platinum Executive</span>
+              </span>
+              <svg class="w-3.5 h-3.5 opacity-50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+              </svg>
             </button>
 
             <div class="my-1 border-t opacity-20" style="border-color: var(--border-color);"></div>
@@ -426,6 +385,16 @@
               <span>Audio Feedback</span>
             </button>
 
+            <button type="button" id="broadcastMenuBtn" onclick="toggleBroadcastVisibility(); closeSystemMenu();" class="w-full px-3.5 py-2 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition flex items-center gap-2.5 text-left" aria-pressed="true" title="Hide broadcast notice">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+              </svg>
+              <span class="flex flex-col min-w-0">
+                <span id="broadcastMenuLabel" class="leading-tight">Broadcast Notice: Shown</span>
+                <span id="broadcastMenuState" class="text-[9px] opacity-60 font-normal">Tap to hide notice tile</span>
+              </span>
+            </button>
+
             <button onclick="toggleSearchPayee(); closeSystemMenu();" class="w-full px-3.5 py-2 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition flex items-center gap-2.5 text-left">
               <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -435,6 +404,74 @@
 
             <div class="px-3.5 py-1.5 text-[10px] opacity-50 border-t mt-1" style="border-color: var(--border-color);">
               Paypulse v12c
+            </div>
+            </div>
+
+            <!-- Theme Palette panel (opened from Theme Palette above) -->
+            <div id="systemMenuThemes" class="hidden p-2 space-y-1.5">
+              <div class="flex items-center gap-1.5 px-0.5 pb-1">
+                <button type="button" onclick="showSystemMenuMain()" class="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition shrink-0" title="Back to menu" aria-label="Back to menu">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+                <div class="text-[10px] font-bold uppercase tracking-wider opacity-60">Theme Palette</div>
+              </div>
+
+              <button type="button" onclick="setTheme('sapphire'); closeSystemMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-slate-900 border-indigo-500/40">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs">💎</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Royal Sapphire</div>
+                    <div class="text-[9px] text-indigo-300">Midnight Indigo</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-indigo-400 theme-indicator" id="theme-indicator-sapphire"></span>
+              </button>
+
+              <button type="button" onclick="setTheme('platinum'); closeSystemMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-slate-100 border-slate-300">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs">🛡️</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Platinum Executive</div>
+                    <div class="text-[9px] text-slate-600">Light Indigo POS</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-blue-600 theme-indicator" id="theme-indicator-platinum"></span>
+              </button>
+
+              <button type="button" onclick="setTheme('gold'); closeSystemMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-neutral-950 border-amber-500/40">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs">👑</span>
+                  <div>
+                    <div class="text-xs font-bold text-amber-100">Imperial Gold</div>
+                    <div class="text-[9px] text-amber-400">Obsidian & Gold</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-amber-400 theme-indicator" id="theme-indicator-gold"></span>
+              </button>
+
+              <button type="button" onclick="setTheme('emerald'); closeSystemMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-emerald-950 border-emerald-500/40">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs">💚</span>
+                  <div>
+                    <div class="text-xs font-bold text-emerald-100">Regal Emerald</div>
+                    <div class="text-[9px] text-emerald-300">Deep Jade</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-400 theme-indicator" id="theme-indicator-emerald"></span>
+              </button>
+
+              <button type="button" onclick="setTheme('burgundy'); closeSystemMenu();" class="w-full p-2 rounded-xl border text-left transition flex items-center justify-between bg-rose-950 border-rose-500/40">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs">🍷</span>
+                  <div>
+                    <div class="text-xs font-bold text-rose-100">Crown Burgundy</div>
+                    <div class="text-[9px] text-rose-300">Velvet Wine</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-rose-400 theme-indicator" id="theme-indicator-burgundy"></span>
+              </button>
             </div>
           </div>
         </div>
@@ -448,8 +485,43 @@
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
       
       <div class="lg:col-span-5 flex flex-col gap-3">
+        <!-- UPI Credit Accounts (click a tile for details, + to add an account) -->
+        <section class="theme-card-bg border rounded-3xl p-3.5 sm:p-4 shadow-sm relative" aria-label="UPI Credit Accounts">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="min-w-0">
+              <h2 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5 truncate">
+                <svg class="w-4 h-4 theme-accent-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                </svg>
+                UPI Credit Accounts
+              </h2>
+              <p id="creditSortSummary" class="text-[10px] opacity-70 truncate">QR amount is deducted from the active account</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 relative" id="creditSortWrapper">
+              <button type="button" onclick="openAddCreditAccountModal()" class="w-9 h-9 rounded-xl theme-accent-btn text-white flex items-center justify-center shrink-0 shadow-md active:scale-95 transition" title="Add UPI credit account" aria-label="Add UPI credit account">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                </svg>
+              </button>
+              <button type="button" id="creditSortToggle" onclick="toggleCreditSortMenu()" class="w-9 h-9 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/35 flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition" title="Sort credit accounts" aria-label="Sort credit accounts" aria-haspopup="menu" aria-expanded="false" aria-controls="creditSortMenu">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+              </button>
+              <div id="creditSortMenu" role="menu" aria-label="Sort UPI credit accounts" class="hidden absolute right-0 top-full mt-2 w-64 theme-card-bg backdrop-blur-xl border rounded-2xl shadow-2xl z-50 p-1.5 opacity-0 scale-95 transition-all duration-150 transform origin-top-right" style="border-color: var(--border-color); color: var(--text-main);">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+          <div id="creditAccountsList" class="credit-strip flex gap-2 overflow-x-auto pb-1.5 -mx-1 px-1 snap-x">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </section>
+
         <!-- Editable Broadcast Message Box -->
-        <div class="theme-card-bg border-2 border-amber-500/70 rounded-2xl px-3 py-1.5 shadow-sm flex items-center gap-2 transition-all">
+        <div id="broadcastTile" class="theme-card-bg border-2 border-amber-500/70 rounded-2xl px-3 py-1.5 shadow-sm flex items-center gap-2 transition-all">
           <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0" title="Live Notice for Users">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
@@ -666,8 +738,11 @@
           </div>
           <div class="flex items-center gap-1.5">
             <span class="text-[10px] font-semibold opacity-50 hidden md:inline group-hover:opacity-100 transition">View Details</span>
-            <button onclick="event.stopPropagation(); selectCustomUpi('all', 'All Accounts');" class="p-2 rounded-xl theme-sub-bg hover:bg-black/10 dark:hover:bg-white/10 opacity-70 hover:opacity-100 transition border text-xs" style="border-color: var(--border-color);" title="Clear UPI Filter">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <button type="button" id="deleteFilteredPayeeLogsBtn" onclick="event.stopPropagation(); openDeletePayeeLogsModal();" class="p-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/25 transition text-xs" title="Delete all logs for this payee" aria-label="Delete all logs for this payee">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+            <button type="button" onclick="event.stopPropagation(); selectCustomUpi('all', 'All Accounts');" class="p-2 rounded-xl theme-sub-bg hover:bg-black/10 dark:hover:bg-white/10 opacity-70 hover:opacity-100 transition border text-xs" style="border-color: var(--border-color);" title="Clear UPI Filter" aria-label="Clear UPI filter">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
         </div>
@@ -802,9 +877,14 @@
         <div id="qrcode" class="flex items-center justify-center bg-white p-3 rounded-xl min-w-[200px] min-h-[200px]"></div>
       </div>
 
-      <div class="mt-3 mb-4">
+      <div class="mt-3 mb-2">
         <span class="text-xs opacity-60 block">Payable Amount</span>
         <span id="modalAmountDisplay" class="text-3xl font-black font-mono theme-accent-text">₹0.00</span>
+      </div>
+
+      <div class="mb-4 px-3 py-2 rounded-2xl theme-sub-bg border inline-flex flex-col items-center min-w-[190px]" style="border-color: var(--border-color);">
+        <span class="text-[10px] uppercase font-bold opacity-60 tracking-wider">Credit Left After Deduction</span>
+        <span id="modalRemainingCredit" class="text-base font-black font-mono text-emerald-500">₹0.00</span>
       </div>
 
       <div class="space-y-2">
@@ -845,7 +925,7 @@
   <div id="addModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
     <div class="theme-card-bg border rounded-3xl p-6 max-w-md w-full shadow-2xl relative transform scale-95 transition-transform duration-200" id="addModalCard" style="border-color: var(--border-color);">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold">Add New Payee Profile</h3>
+        <h3 id="addModalTitle" class="text-base font-bold">Add New Payee Profile</h3>
         <button onclick="closeAddModal()" class="p-1 rounded-full hover:bg-black/10 dark:hover:bg-white/10 opacity-60">✕</button>
       </div>
       <div class="space-y-3 text-xs">
@@ -860,6 +940,11 @@
         <div>
           <label class="block font-semibold opacity-70 mb-1">Mobile Number (Optional)</label>
           <input type="tel" id="newPhone" placeholder="e.g. 9876543210" class="w-full theme-sub-bg border rounded-xl p-2.5 font-mono focus:outline-none" style="border-color: var(--border-color);">
+        </div>
+        <div>
+          <label class="block font-semibold opacity-70 mb-1">Opening Credit Balance (₹)</label>
+          <input type="number" inputmode="decimal" step="0.01" min="0" id="newCredit" placeholder="e.g. 5000 (optional)" class="w-full theme-sub-bg border rounded-xl p-2.5 font-mono font-bold focus:outline-none" style="border-color: var(--border-color); color: var(--text-main);">
+          <p class="text-[10px] opacity-60 mt-1">Optional. You can add more credit later from the account details dialog.</p>
         </div>
       </div>
       <div class="flex items-center gap-2 mt-5">
@@ -906,7 +991,8 @@
       </div>
       <h3 class="text-base font-bold mb-1">Delete Payee Account?</h3>
       <p class="text-xs opacity-70 mb-1">Are you sure you want to delete <span id="deletePayeeName" class="font-bold text-red-500">--</span>?</p>
-      <p id="deletePayeeUpi" class="text-xs font-mono opacity-50 mb-5">--</p>
+      <p id="deletePayeeUpi" class="text-xs font-mono opacity-50 mb-3">--</p>
+      <p id="deletePayeeCreditWarning" class="hidden text-[11px] font-bold text-red-500 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2 mb-4"></p>
 
       <div class="flex items-center gap-2">
         <button onclick="closeDeletePayeeModal()" class="flex-1 py-2.5 rounded-xl theme-sub-bg text-xs font-semibold">Cancel</button>
@@ -950,7 +1036,7 @@
   </div>
 
   <!-- MODAL: Single Delete Transaction Log Modal -->
-  <div id="deleteLogModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
+  <div id="deleteLogModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200" style="z-index: 60;">
     <div class="theme-card-bg border rounded-3xl p-6 max-w-md w-full shadow-2xl relative transform scale-95 transition-transform duration-200 text-center" id="deleteLogModalCard" style="border-color: var(--border-color);">
       <div class="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-3 border border-red-500/20">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
@@ -962,6 +1048,25 @@
       <div class="flex items-center gap-2">
         <button onclick="closeDeleteLogModal()" class="flex-1 py-2.5 rounded-xl theme-sub-bg text-xs font-semibold">Cancel</button>
         <button onclick="confirmDeleteLog()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md">Delete Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Delete All Logs For One Payee Confirm Modal -->
+  <div id="deletePayeeLogsModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200" style="z-index: 60;">
+    <div class="theme-card-bg border rounded-3xl p-6 max-w-md w-full shadow-2xl relative transform scale-95 transition-transform duration-200 text-center" id="deletePayeeLogsModalCard" style="border-color: var(--border-color);">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-3 border border-red-500/20">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      </div>
+      <h3 class="text-base font-bold mb-1">Delete All Logs for This Payee?</h3>
+      <p class="text-xs opacity-70 mb-1">This permanently deletes every transaction log (all dates) for</p>
+      <p id="deletePayeeLogsPayee" class="text-xs font-bold text-red-500 mb-2 break-words">--</p>
+      <p id="deletePayeeLogsSummary" class="text-[11px] font-semibold mb-1">0 logs • ₹0.00 total</p>
+      <p id="deletePayeeLogsCreditNote" class="text-[10px] opacity-70 mb-5">--</p>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="closeDeletePayeeLogsModal()" class="flex-1 py-2.5 rounded-xl theme-sub-bg text-xs font-semibold">Cancel</button>
+        <button type="button" onclick="confirmDeletePayeeLogs()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md">Delete All Logs</button>
       </div>
     </div>
   </div>
@@ -1024,7 +1129,7 @@
   </div>
 
   <!-- MODAL: Edit Transaction Log Modal -->
-  <div id="editLogModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
+  <div id="editLogModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200" style="z-index: 60;">
     <div class="theme-card-bg border rounded-3xl p-5 max-w-sm w-full shadow-2xl relative transform scale-95 transition-transform duration-200" id="editLogModalCard" style="border-color: var(--border-color);">
       <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200/40 dark:border-slate-800/60">
         <h3 class="text-sm font-bold flex items-center gap-1.5">
@@ -1117,6 +1222,76 @@
   </div>
 
   <input type="file" id="upiFileInput" accept=".json,.csv" onchange="handleUpiFileImport(event)" class="hidden">
+
+  <!-- MODAL: UPI Credit Account Details & Top-Up -->
+  <div id="creditAccountModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden opacity-0 transition-opacity duration-200">
+    <div class="theme-card-bg border rounded-3xl p-4 sm:p-5 max-w-md w-full shadow-2xl relative transform scale-95 transition-transform duration-200 flex flex-col max-h-[92vh]" id="creditAccountModalCard" style="border-color: var(--border-color);">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200/40 dark:border-slate-800/60 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="creditModalAvatar" class="w-10 h-10 rounded-2xl font-black text-xs flex items-center justify-center shrink-0 border text-white shadow-md bg-indigo-600 border-indigo-400">--</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h3 id="creditModalName" class="text-sm font-extrabold truncate">Payee Name</h3>
+              <span id="creditModalActiveBadge" class="hidden text-[9px] font-extrabold uppercase tracking-wider theme-accent-text bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-0.5 rounded-md shrink-0">Active</span>
+            </div>
+            <p id="creditModalUpi" class="text-[10px] font-mono opacity-70 truncate">upi@bank</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCreditAccountModal()" class="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 opacity-60 shrink-0" aria-label="Close credit account details">✕</button>
+      </div>
+
+      <div class="overflow-y-auto pr-1 -mr-1 mt-3">
+        <!-- Balance -->
+        <div class="theme-sub-bg border rounded-2xl p-3.5 text-center shadow-inner" style="border-color: var(--border-color);">
+          <span class="block text-[10px] uppercase font-bold opacity-60 tracking-wider">Available Credit</span>
+          <span id="creditModalBalance" class="block text-3xl font-black font-mono text-emerald-500 mt-0.5 break-all">₹0.00</span>
+          <p id="creditModalBalanceNote" class="text-[10px] opacity-65 mt-1.5">QR amounts are deducted from this balance.</p>
+        </div>
+
+        <!-- Deduction stats -->
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <div class="theme-sub-bg border rounded-xl p-2.5" style="border-color: var(--border-color);">
+            <span class="block text-[9px] uppercase font-bold opacity-60 tracking-wider">QR Deductions</span>
+            <span id="creditModalDeductedCount" class="block text-lg font-black font-mono theme-accent-text mt-0.5">0</span>
+          </div>
+          <div class="theme-sub-bg border rounded-xl p-2.5" style="border-color: var(--border-color);">
+            <span class="block text-[9px] uppercase font-bold opacity-60 tracking-wider">Total Deducted</span>
+            <span id="creditModalDeductedTotal" class="block text-lg font-black font-mono text-emerald-500 mt-0.5 break-all">₹0.00</span>
+          </div>
+        </div>
+
+        <!-- Add credit -->
+        <div class="theme-sub-bg border rounded-2xl p-3 mt-3" style="border-color: var(--border-color);">
+          <div class="text-[10px] uppercase font-bold opacity-60 tracking-wider">Add Credit</div>
+          <div class="flex items-center gap-2 mt-2">
+            <input type="number" inputmode="decimal" step="0.01" min="0.01" id="creditTopUpInput" onkeydown="if(event.key==='Enter'){event.preventDefault(); addCreditToOpenAccount();}" placeholder="Amount (₹)" class="flex-1 min-w-0 theme-card-bg border rounded-xl px-3 py-2.5 text-sm font-mono font-bold focus:outline-none" style="border-color: var(--border-color); color: var(--text-main);">
+            <button type="button" onclick="addCreditToOpenAccount()" class="px-3.5 py-2.5 rounded-xl theme-accent-btn text-white text-xs font-extrabold shadow-md active:scale-95 transition shrink-0">+ Add Credit</button>
+          </div>
+          <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+            <button type="button" onclick="addCreditToOpenAccount(100)" class="px-2.5 py-1 rounded-lg theme-keypad border text-[10px] font-bold" style="border-color: var(--border-color);">+₹100</button>
+            <button type="button" onclick="addCreditToOpenAccount(500)" class="px-2.5 py-1 rounded-lg theme-keypad border text-[10px] font-bold" style="border-color: var(--border-color);">+₹500</button>
+            <button type="button" onclick="addCreditToOpenAccount(1000)" class="px-2.5 py-1 rounded-lg theme-keypad border text-[10px] font-bold" style="border-color: var(--border-color);">+₹1,000</button>
+            <button type="button" onclick="addCreditToOpenAccount(5000)" class="px-2.5 py-1 rounded-lg theme-keypad border text-[10px] font-bold" style="border-color: var(--border-color);">+₹5,000</button>
+          </div>
+        </div>
+
+        <!-- Recent deductions -->
+        <div class="mt-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase font-bold opacity-60 tracking-wider">Recent QR Deductions</span>
+            <button type="button" onclick="viewCreditAccountTransactions()" class="text-[10px] font-bold theme-accent-text hover:underline shrink-0">View in History →</button>
+          </div>
+          <div id="creditModalDeductionsList" class="space-y-1.5 mt-2">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 mt-3 border-t border-slate-200/40 dark:border-slate-800/60 shrink-0">
+        <button type="button" onclick="closeCreditAccountModal()" class="w-full py-2.5 rounded-xl theme-accent-btn text-white text-xs font-bold shadow-md">Done</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: PWA Install Guide & Prompt Modal -->
   <div id="installGuideModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
@@ -1249,6 +1424,7 @@
     let currentUser = null;
     let currentTheme = 'platinum';
     let hideSearchPayee = true;
+    let showBroadcastMessage = true;
     let broadcastMessage = '';
     let unsubMerchants = null;
     let unsubHistory = null;
@@ -1262,8 +1438,8 @@
     const LOCAL_SETTINGS_KEY = 'paypulse_settings_v12c';
 
     const DEFAULT_MERCHANTS = [
-      { id: 'm1', name: 'Arun Traders Main', upi: 'aruntraders@okicici', phone: '8105104599', order: 0 },
-      { id: 'm2', name: 'Counter 2 Express', upi: 'aruncounter2@ybl', phone: '8105104599', order: 1 }
+      { id: 'm1', name: 'Arun Traders Main', upi: 'aruntraders@okicici', phone: '8105104599', order: 0, credit: 0 },
+      { id: 'm2', name: 'Counter 2 Express', upi: 'aruncounter2@ybl', phone: '8105104599', order: 1, credit: 0 }
     ];
 
     let merchants = [];
@@ -1279,7 +1455,20 @@
     let deferredInstallPrompt = null;
     let pendingDeletePayeeId = null;
     let pendingDeleteLogId = null;
+    let pendingDeletePayeeLogsUpi = null;
     let lastGeneratedQrData = null;
+    let openCreditAccountId = null;
+    let creditSortMode = 'default';
+
+    const CREDIT_SORT_OPTIONS = [
+      { value: 'default', group: 'General', label: 'Default Order', hint: 'Same as the payee list' },
+      { value: 'recent', group: 'General', label: 'Recently Deducted', hint: 'Latest QR activity first' },
+      { value: 'credit-desc', group: 'By credit amount', label: 'Credit: High to Low', hint: 'Largest balance first' },
+      { value: 'credit-asc', group: 'By credit amount', label: 'Credit: Low to High', hint: 'Lowest / most negative first' },
+      { value: 'name-asc', group: 'By name or UPI ID', label: 'Name: A to Z', hint: 'Alphabetical by payee name' },
+      { value: 'name-desc', group: 'By name or UPI ID', label: 'Name: Z to A', hint: 'Reverse alphabetical by name' },
+      { value: 'upi-asc', group: 'By name or UPI ID', label: 'UPI ID: A to Z', hint: 'Alphabetical by UPI handle' }
+    ];
 
     const AVATAR_GRADIENTS = [
       'from-indigo-500 to-blue-600 border-indigo-400',
@@ -1314,6 +1503,23 @@
     function formatRupees(val) {
       const num = parseFloat(val) || 0;
       return '₹' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function roundMoney(val) {
+      const num = Number(val);
+      if (!Number.isFinite(num)) return 0;
+      return Math.round((num + Number.EPSILON) * 100) / 100;
+    }
+
+    function getMerchantCredit(merchant) {
+      const num = Number(merchant?.credit);
+      return Number.isFinite(num) ? roundMoney(num) : 0;
+    }
+
+    function formatCredit(val) {
+      const num = roundMoney(val);
+      const absText = Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return (num < 0 ? '-₹' : '₹') + absText;
     }
 
     function formatDisplayNumber(str) {
@@ -1395,12 +1601,13 @@
           return oa - ob;
         });
       }
-      return copy.map((item, idx) => ({ ...item, order: idx }));
+      return copy.map((item, idx) => ({ ...item, credit: getMerchantCredit(item), order: idx }));
     }
 
     function saveMerchants(data) {
       const orderedData = (data || []).map((item, idx) => ({
         ...item,
+        credit: getMerchantCredit(item),
         order: idx
       }));
       merchants = orderedData;
@@ -1408,6 +1615,8 @@
       try {
         localStorage.setItem(LOCAL_MERCHANTS_KEY, JSON.stringify(orderedData));
       } catch (e) {}
+      renderCreditAccounts();
+      refreshCreditAccountModal();
 
       isSavingMerchants = true;
       lastMerchantSaveAt = Date.now();
@@ -1451,6 +1660,7 @@
       try {
         localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
       } catch (e) {}
+      refreshCreditAccountModal();
 
       updateCloudStatusUI('Syncing...', true);
       if (useRestFallback || !currentUser) {
@@ -1492,7 +1702,9 @@
       const payload = {
         theme: currentTheme,
         hideSearchPayee,
+        showBroadcastMessage,
         broadcastMessage,
+        creditSortMode,
         updatedAt: new Date().toISOString()
       };
       try {
@@ -1520,8 +1732,16 @@
       playBeep();
     };
 
+    const THEME_DISPLAY_NAMES = {
+      sapphire: 'Royal Sapphire',
+      platinum: 'Platinum Executive',
+      gold: 'Imperial Gold',
+      emerald: 'Regal Emerald',
+      burgundy: 'Crown Burgundy'
+    };
+
     function applyThemeUI(themeName) {
-      currentTheme = themeName || 'platinum';
+      currentTheme = THEME_DISPLAY_NAMES[themeName] ? themeName : 'platinum';
       document.documentElement.setAttribute('data-theme', currentTheme);
       if (currentTheme === 'platinum') {
         document.documentElement.classList.remove('dark');
@@ -1531,6 +1751,8 @@
       document.querySelectorAll('.theme-indicator').forEach(el => { el.textContent = ''; });
       const activeInd = document.getElementById(`theme-indicator-${currentTheme}`);
       if (activeInd) activeInd.textContent = '✓ Active';
+      const currentLabel = document.getElementById('themeMenuCurrentLabel');
+      if (currentLabel) currentLabel.textContent = THEME_DISPLAY_NAMES[currentTheme];
     }
 
     window.setTheme = function (themeName) {
@@ -1564,6 +1786,29 @@
       playBeep();
     };
 
+    function applyBroadcastVisibilityUI(show) {
+      showBroadcastMessage = show !== false;
+      const tile = document.getElementById('broadcastTile');
+      if (tile) tile.classList.toggle('hidden', !showBroadcastMessage);
+      const btn = document.getElementById('broadcastMenuBtn');
+      const label = document.getElementById('broadcastMenuLabel');
+      const state = document.getElementById('broadcastMenuState');
+      if (label) label.textContent = showBroadcastMessage ? 'Broadcast Notice: Shown' : 'Broadcast Notice: Hidden';
+      if (state) state.textContent = showBroadcastMessage ? 'Tap to hide notice tile' : 'Tap to show notice tile';
+      if (btn) {
+        btn.setAttribute('aria-pressed', showBroadcastMessage ? 'true' : 'false');
+        btn.setAttribute('title', showBroadcastMessage ? 'Hide broadcast notice' : 'Show broadcast notice');
+        btn.classList.toggle('text-amber-500', showBroadcastMessage);
+      }
+    }
+
+    window.toggleBroadcastVisibility = function () {
+      applyBroadcastVisibilityUI(!showBroadcastMessage);
+      saveCloudSettings();
+      playBeep();
+      showToast(showBroadcastMessage ? '📢 Broadcast notice shown' : '🙈 Broadcast notice hidden');
+    };
+
     // Dropdown & Menu Helpers
     function animateOpenDropdown(el) {
       if (!el) return;
@@ -1581,26 +1826,40 @@
       setTimeout(() => el.classList.add('hidden'), 150);
     }
 
-    window.toggleThemeMenu = function () {
-      closeSystemMenu();
-      const menu = document.getElementById('themeMenuDropdown');
-      if (menu.classList.contains('hidden')) animateOpenDropdown(menu);
-      else animateCloseDropdown(menu);
+    window.openSystemThemesPanel = function () {
+      const main = document.getElementById('systemMenuMain');
+      const themes = document.getElementById('systemMenuThemes');
+      if (!main || !themes) return;
+      main.classList.add('hidden');
+      themes.classList.remove('hidden');
     };
 
-    window.closeThemeMenu = function () {
-      animateCloseDropdown(document.getElementById('themeMenuDropdown'));
+    window.showSystemMenuMain = function () {
+      const main = document.getElementById('systemMenuMain');
+      const themes = document.getElementById('systemMenuThemes');
+      if (themes) themes.classList.add('hidden');
+      if (main) main.classList.remove('hidden');
     };
 
     window.toggleSystemMenu = function () {
-      closeThemeMenu();
       const menu = document.getElementById('systemMenuDropdown');
-      if (menu.classList.contains('hidden')) animateOpenDropdown(menu);
-      else animateCloseDropdown(menu);
+      if (!menu) return;
+      if (menu.classList.contains('hidden')) {
+        window.showSystemMenuMain();
+        menu.scrollTop = 0;
+        animateOpenDropdown(menu);
+      } else {
+        animateCloseDropdown(menu);
+      }
     };
 
     window.closeSystemMenu = function () {
-      animateCloseDropdown(document.getElementById('systemMenuDropdown'));
+      const menu = document.getElementById('systemMenuDropdown');
+      if (!menu) return;
+      animateCloseDropdown(menu);
+      setTimeout(() => {
+        if (menu.classList.contains('hidden')) window.showSystemMenuMain();
+      }, 170);
     };
 
     window.toggleCustomDropdown = function (menuId) {
@@ -1624,11 +1883,18 @@
     };
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#themeMenuWrapper')) closeThemeMenu();
       if (!e.target.closest('#systemMenuWrapper')) closeSystemMenu();
+      if (!e.target.closest('#creditSortWrapper')) closeCreditSortMenu();
       if (!e.target.closest('#customDropdownTime')) animateCloseDropdown(document.getElementById('customDropdownTimeMenu'));
       if (!e.target.closest('#customDropdownUpi')) animateCloseDropdown(document.getElementById('customDropdownUpiMenu'));
       if (!e.target.closest('.payee-menu-container')) closeAllCardMenus();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSystemMenu();
+        closeCreditSortMenu();
+      }
     });
 
     // Payee List Rendering & Selection
@@ -1700,6 +1966,320 @@
       renderMerchantList(q);
     };
 
+    // UPI Credit Accounts (balance is stored on each payee account)
+    function getCreditSortOption(value) {
+      return CREDIT_SORT_OPTIONS.find(opt => opt.value === value) || null;
+    }
+
+    function renderCreditSortMenu() {
+      const menu = document.getElementById('creditSortMenu');
+      if (!menu) return;
+      let html = '';
+      let lastGroup = '';
+      CREDIT_SORT_OPTIONS.forEach(opt => {
+        if (opt.group !== lastGroup) {
+          const divider = lastGroup ? ' mt-1 pt-2 border-t border-slate-200/50 dark:border-slate-800/70' : ' pt-1.5';
+          html += `<div class="px-2.5 pb-1 text-[9px] uppercase font-extrabold tracking-wider opacity-50${divider}" style="border-color: var(--border-color);">${escapeHtml(opt.group)}</div>`;
+          lastGroup = opt.group;
+        }
+        const isActive = creditSortMode === opt.value;
+        html += `
+          <button type="button" role="menuitemradio" aria-checked="${isActive}" onclick="setCreditSort('${escapeHtml(opt.value)}')" class="w-full px-2.5 py-2 rounded-xl text-left transition flex items-center justify-between gap-2 ${isActive ? 'bg-indigo-500/10' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+            <span class="min-w-0">
+              <span class="block text-[11px] font-bold truncate ${isActive ? 'theme-accent-text' : ''}">${escapeHtml(opt.label)}</span>
+              <span class="block text-[9px] opacity-55 truncate">${escapeHtml(opt.hint)}</span>
+            </span>
+            ${isActive ? '<svg class="w-3.5 h-3.5 theme-accent-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>' : ''}
+          </button>
+        `;
+      });
+      menu.innerHTML = html;
+    }
+
+    function updateCreditSortMenuUI() {
+      const option = getCreditSortOption(creditSortMode);
+      const summaryEl = document.getElementById('creditSortSummary');
+      if (summaryEl) {
+        summaryEl.textContent = creditSortMode === 'default'
+          ? 'QR amount is deducted from the active account'
+          : `Sorted by: ${option ? option.label : 'Default Order'}`;
+        summaryEl.title = summaryEl.textContent;
+      }
+      renderCreditSortMenu();
+    }
+
+    window.openCreditSortMenu = function () {
+      const menu = document.getElementById('creditSortMenu');
+      const toggle = document.getElementById('creditSortToggle');
+      if (!menu) return;
+      renderCreditSortMenu();
+      animateOpenDropdown(menu);
+      if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    };
+
+    window.closeCreditSortMenu = function () {
+      const menu = document.getElementById('creditSortMenu');
+      const toggle = document.getElementById('creditSortToggle');
+      if (menu) animateCloseDropdown(menu);
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    window.toggleCreditSortMenu = function () {
+      const menu = document.getElementById('creditSortMenu');
+      if (!menu) return;
+      if (menu.classList.contains('hidden')) {
+        window.openCreditSortMenu();
+      } else {
+        window.closeCreditSortMenu();
+      }
+    };
+
+    window.setCreditSort = function (mode) {
+      const option = getCreditSortOption(mode);
+      if (!option) return;
+      creditSortMode = option.value;
+      window.closeCreditSortMenu();
+      renderCreditAccounts();
+      updateCreditSortMenuUI();
+      saveCloudSettings();
+      playBeep();
+      showToast(`↕️ Sorted: ${option.label}`);
+    };
+
+    function applyCreditSortMode(mode) {
+      const option = getCreditSortOption(mode);
+      creditSortMode = option ? option.value : 'default';
+      renderCreditAccounts();
+      updateCreditSortMenuUI();
+    }
+
+    function getSortedCreditAccountEntries() {
+      const entries = merchants.map((m, idx) => ({ m, idx }));
+      const compareText = (a, b) => String(a || '').localeCompare(String(b || ''), undefined, { sensitivity: 'base', numeric: true });
+
+      switch (creditSortMode) {
+        case 'credit-desc':
+          entries.sort((a, b) => (getMerchantCredit(b.m) - getMerchantCredit(a.m)) || (a.idx - b.idx));
+          break;
+        case 'credit-asc':
+          entries.sort((a, b) => (getMerchantCredit(a.m) - getMerchantCredit(b.m)) || (a.idx - b.idx));
+          break;
+        case 'name-asc':
+          entries.sort((a, b) => compareText(a.m.name, b.m.name) || (a.idx - b.idx));
+          break;
+        case 'name-desc':
+          entries.sort((a, b) => compareText(b.m.name, a.m.name) || (a.idx - b.idx));
+          break;
+        case 'upi-asc':
+          entries.sort((a, b) => compareText(a.m.upi, b.m.upi) || (a.idx - b.idx));
+          break;
+        case 'recent': {
+          const latestByMerchant = new Map();
+          historyLogs.forEach(tx => {
+            if (!tx || tx.creditDeducted !== true || !tx.merchantId) return;
+            const stamp = new Date(tx.timestamp).getTime();
+            if (!Number.isFinite(stamp)) return;
+            if (!latestByMerchant.has(tx.merchantId) || stamp > latestByMerchant.get(tx.merchantId)) {
+              latestByMerchant.set(tx.merchantId, stamp);
+            }
+          });
+          entries.sort((a, b) => {
+            const ta = latestByMerchant.has(a.m.id) ? latestByMerchant.get(a.m.id) : -Infinity;
+            const tb = latestByMerchant.has(b.m.id) ? latestByMerchant.get(b.m.id) : -Infinity;
+            return (tb - ta) || (a.idx - b.idx);
+          });
+          break;
+        }
+        default:
+          break;
+      }
+      return entries;
+    }
+
+    function renderCreditAccounts() {
+      const listEl = document.getElementById('creditAccountsList');
+      if (!listEl) return;
+
+      if (merchants.length === 0) {
+        listEl.innerHTML = `
+          <div class="w-full text-center py-4 px-3 rounded-2xl border border-dashed text-[11px] opacity-65" style="border-color: var(--border-color);">
+            No UPI credit accounts yet. Tap <strong>+</strong> to add one with an opening balance.
+          </div>
+        `;
+        return;
+      }
+
+      const entries = getSortedCreditAccountEntries();
+      listEl.innerHTML = entries.map(({ m, idx }) => {
+        const credit = getMerchantCredit(m);
+        const isSelected = m.id === selectedMerchantId;
+        const grad = getAvatarGradient(idx);
+        return `
+          <button type="button" onclick="openCreditAccountModal('${escapeHtml(m.id)}')" class="credit-account-card snap-start shrink-0 w-[158px] text-left p-2.5 rounded-2xl border active:scale-[0.98]" style="background-color: ${isSelected ? 'var(--active-payee-bg)' : 'var(--bg-card-sub)'}; border-color: ${isSelected ? 'var(--accent-primary)' : 'var(--border-color)'};" title="View credit details for ${escapeHtml(m.name)}" aria-label="View credit details for ${escapeHtml(m.name)}">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br ${grad} text-white font-black text-[10px] flex items-center justify-center shrink-0 border shadow-sm">
+                ${escapeHtml(getInitials(m.name))}
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-extrabold truncate">${escapeHtml(m.name)}</div>
+                <div class="text-[9px] font-mono opacity-65 truncate">${escapeHtml(m.upi)}</div>
+              </div>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-1.5">
+              <span class="text-[13px] font-black font-mono truncate ${credit < 0 ? 'text-red-500' : 'text-emerald-500'}">${formatCredit(credit)}</span>
+              ${isSelected ? '<span class="text-[8px] font-extrabold uppercase tracking-wider theme-accent-text bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-0.5 rounded-md shrink-0">Active</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getCreditDeductionsForMerchant(merchantId) {
+      return historyLogs.filter(tx => tx && tx.creditDeducted === true && tx.merchantId === merchantId);
+    }
+
+    function findCreditMerchantForTransaction(tx) {
+      if (!tx) return null;
+      if (tx.merchantId) {
+        const byId = merchants.find(m => m.id === tx.merchantId);
+        if (byId) return byId;
+      }
+      const matches = merchants.filter(m => m.upi === tx.merchantUpi);
+      return matches.length === 1 ? matches[0] : null;
+    }
+
+    function adjustMerchantsCredit(deltasByMerchantId) {
+      let changed = false;
+      const updated = merchants.map(m => {
+        const delta = deltasByMerchantId.get(m.id);
+        if (!delta) return m;
+        changed = true;
+        return { ...m, credit: roundMoney(getMerchantCredit(m) + delta) };
+      });
+      if (changed) saveMerchants(updated);
+      return changed;
+    }
+
+    function renderCreditAccountDetails() {
+      const m = merchants.find(item => item.id === openCreditAccountId);
+      if (!m) return;
+      const idx = merchants.findIndex(item => item.id === m.id);
+      const credit = getMerchantCredit(m);
+      const deductions = getCreditDeductionsForMerchant(m.id);
+      const totalDeducted = roundMoney(deductions.reduce((sum, tx) => sum + (parseFloat(tx.amount) || 0), 0));
+      const isSelected = m.id === selectedMerchantId;
+
+      const avatarEl = document.getElementById('creditModalAvatar');
+      if (avatarEl) {
+        avatarEl.textContent = getInitials(m.name);
+        avatarEl.className = `w-10 h-10 rounded-2xl font-black text-xs flex items-center justify-center shrink-0 border text-white shadow-md bg-gradient-to-br ${getAvatarGradient(idx)}`;
+      }
+      const nameEl = document.getElementById('creditModalName');
+      if (nameEl) nameEl.textContent = m.name;
+      const upiEl = document.getElementById('creditModalUpi');
+      if (upiEl) upiEl.textContent = m.upi;
+      document.getElementById('creditModalActiveBadge')?.classList.toggle('hidden', !isSelected);
+
+      const balanceEl = document.getElementById('creditModalBalance');
+      if (balanceEl) {
+        balanceEl.textContent = formatCredit(credit);
+        balanceEl.className = `block text-3xl font-black font-mono mt-0.5 break-all ${credit < 0 ? 'text-red-500' : 'text-emerald-500'}`;
+      }
+      const noteEl = document.getElementById('creditModalBalanceNote');
+      if (noteEl) {
+        if (credit < 0) {
+          noteEl.textContent = 'Negative balance. The next QR for this account will deduct further.';
+          noteEl.className = 'text-[10px] mt-1.5 text-red-500 font-bold';
+        } else if (credit === 0) {
+          noteEl.textContent = 'No credit left. The next QR will take this account negative.';
+          noteEl.className = 'text-[10px] mt-1.5 opacity-65';
+        } else {
+          noteEl.textContent = 'QR amounts generated for this account are deducted from this balance.';
+          noteEl.className = 'text-[10px] mt-1.5 opacity-65';
+        }
+      }
+
+      document.getElementById('creditModalDeductedCount').textContent = String(deductions.length);
+      document.getElementById('creditModalDeductedTotal').textContent = formatRupees(totalDeducted);
+
+      const listEl = document.getElementById('creditModalDeductionsList');
+      if (listEl) {
+        if (deductions.length === 0) {
+          listEl.innerHTML = `<div class="text-center py-3 px-2 text-[11px] opacity-55 border border-dashed rounded-xl" style="border-color: var(--border-color);">No QR deductions for this account yet.</div>`;
+        } else {
+          const recent = deductions.slice(0, 8);
+          listEl.innerHTML = recent.map(tx => {
+            const d = new Date(tx.timestamp);
+            const stamp = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' • ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+            return `
+              <div class="theme-sub-bg border rounded-xl px-3 py-2 flex items-center justify-between gap-2" style="border-color: var(--border-color);">
+                <span class="text-[10px] font-mono opacity-70 truncate">${stamp}</span>
+                <span class="text-[11px] font-black font-mono text-red-500 shrink-0">-${formatRupees(tx.amount)}</span>
+              </div>
+            `;
+          }).join('') + (deductions.length > recent.length
+            ? `<div class="text-center text-[10px] opacity-55 pt-1">+ ${deductions.length - recent.length} earlier deduction${deductions.length - recent.length === 1 ? '' : 's'} — use “View in History”</div>`
+            : '');
+        }
+      }
+    }
+
+    function refreshCreditAccountModal() {
+      if (!openCreditAccountId) return;
+      const m = merchants.find(item => item.id === openCreditAccountId);
+      if (!m) {
+        window.closeCreditAccountModal();
+        return;
+      }
+      renderCreditAccountDetails();
+    }
+
+    window.openCreditAccountModal = function (id) {
+      const m = merchants.find(item => item.id === id);
+      if (!m) return;
+      openCreditAccountId = id;
+      const input = document.getElementById('creditTopUpInput');
+      if (input) input.value = '';
+      renderCreditAccountDetails();
+      openModalById('creditAccountModal', 'creditAccountModalCard');
+    };
+
+    window.closeCreditAccountModal = function () {
+      openCreditAccountId = null;
+      closeModalById('creditAccountModal', 'creditAccountModalCard');
+    };
+
+    window.addCreditToOpenAccount = function (quickAmount) {
+      const m = merchants.find(item => item.id === openCreditAccountId);
+      if (!m) return;
+      const input = document.getElementById('creditTopUpInput');
+      const raw = typeof quickAmount === 'number' ? quickAmount : (input?.value || '').trim();
+      const amt = roundMoney(raw);
+      if (raw === '' || !Number.isFinite(Number(raw)) || amt <= 0) {
+        showToast('⚠️ Enter a valid credit amount greater than ₹0');
+        if (input) input.focus();
+        return;
+      }
+      const newCredit = roundMoney(getMerchantCredit(m) + amt);
+      saveMerchants(merchants.map(item => item.id === m.id ? { ...item, credit: newCredit } : item));
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      showToast(`✅ ${formatCredit(amt)} added to ${m.name}`);
+      playBeep();
+    };
+
+    window.viewCreditAccountTransactions = function () {
+      const m = merchants.find(item => item.id === openCreditAccountId);
+      if (!m) return;
+      const upi = m.upi;
+      const name = m.name;
+      window.closeCreditAccountModal();
+      window.selectCustomUpi(upi, name);
+      document.getElementById('historyList')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
     window.selectMerchant = function (id) {
       const m = merchants.find(item => item.id === id);
       if (!m) return;
@@ -1718,6 +2298,8 @@
       if (upiEl) upiEl.textContent = m.upi;
 
       renderMerchantList(document.getElementById('merchantSearch')?.value || '');
+      renderCreditAccounts();
+      refreshCreditAccountModal();
       playBeep();
 
       // Reset amount and calculator expression to zero when selecting a payee account
@@ -1783,27 +2365,47 @@
     }
 
     // Payee CRUD Modals
-    window.openAddModal = function () {
+    window.openAddModal = function (mode) {
+      const isCreditAccount = mode === 'credit';
       document.getElementById('newName').value = '';
       document.getElementById('newUpi').value = '';
       document.getElementById('newPhone').value = '';
+      document.getElementById('newCredit').value = '';
+      const titleEl = document.getElementById('addModalTitle');
+      if (titleEl) titleEl.textContent = isCreditAccount ? 'Add UPI Credit Account' : 'Add New Payee Profile';
       openModalById('addModal', 'addModalCard');
+      setTimeout(() => {
+        (isCreditAccount ? document.getElementById('newCredit') : document.getElementById('newName'))?.focus();
+      }, 80);
     };
+    window.openAddCreditAccountModal = () => window.openAddModal('credit');
     window.closeAddModal = () => closeModalById('addModal', 'addModalCard');
 
     window.saveNewMerchant = function () {
       const name = document.getElementById('newName').value.trim();
       const upi = document.getElementById('newUpi').value.trim();
       const phone = document.getElementById('newPhone').value.trim();
+      const rawCredit = document.getElementById('newCredit').value.trim();
       if (!name || !upi || !upi.includes('@')) {
         showToast('⚠️ Enter valid Business Name and UPI ID');
         return;
+      }
+      let openingCredit = 0;
+      if (rawCredit !== '') {
+        const parsedCredit = Number(rawCredit);
+        if (!Number.isFinite(parsedCredit) || parsedCredit < 0) {
+          showToast('⚠️ Opening credit must be ₹0 or more');
+          document.getElementById('newCredit').focus();
+          return;
+        }
+        openingCredit = roundMoney(parsedCredit);
       }
       const newEntry = {
         id: 'm_' + Date.now(),
         name,
         upi,
         phone,
+        credit: openingCredit,
         order: merchants.length
       };
       const updated = [...merchants, newEntry];
@@ -1812,7 +2414,7 @@
       populateHistoryUpiFilter();
       selectMerchant(newEntry.id);
       closeAddModal();
-      showToast('✅ Payee added successfully');
+      showToast(openingCredit > 0 ? `✅ UPI credit account added with ${formatCredit(openingCredit)}` : '✅ Payee added successfully');
     };
 
     window.openEditModal = function (e, id) {
@@ -1854,6 +2456,19 @@
       pendingDeletePayeeId = id;
       document.getElementById('deletePayeeName').textContent = m.name;
       document.getElementById('deletePayeeUpi').textContent = m.upi;
+      const credit = getMerchantCredit(m);
+      const warningEl = document.getElementById('deletePayeeCreditWarning');
+      if (warningEl) {
+        if (credit !== 0) {
+          warningEl.textContent = credit > 0
+            ? `Its credit balance of ${formatCredit(credit)} will also be removed.`
+            : `Its outstanding balance of ${formatCredit(credit)} will also be removed.`;
+          warningEl.classList.remove('hidden');
+        } else {
+          warningEl.textContent = '';
+          warningEl.classList.add('hidden');
+        }
+      }
       openModalById('deletePayeeModal', 'deletePayeeModalCard');
     };
     window.closeDeletePayeeModal = () => {
@@ -1895,6 +2510,7 @@
             upi: parts[0],
             name: parts[1],
             phone: parts[2] || '',
+            credit: 0,
             order: merchants.length + added.length
           });
         }
@@ -1939,6 +2555,7 @@
                 name: String(item.name),
                 upi: String(item.upi),
                 phone: String(item.phone || ''),
+                credit: Number.isFinite(Number(item.credit)) ? roundMoney(Number(item.credit)) : 0,
                 order: merchants.length + i
               }));
             }
@@ -1951,6 +2568,7 @@
                   upi: cols[0],
                   name: cols[1],
                   phone: cols[2] || '',
+                  credit: 0,
                   order: merchants.length + i
                 });
               }
@@ -2127,25 +2745,26 @@
 
       const numericAmount = parseFloat(currentAmountStr);
       const errEl = document.getElementById('amountError');
-      if (!numericAmount || numericAmount <= 0) {
+      if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
         if (errEl) errEl.classList.remove('hidden');
         showToast('⚠️ Enter an amount greater than ₹0');
         return;
       }
       if (errEl) errEl.classList.add('hidden');
+      const qrAmount = roundMoney(numericAmount);
 
       const now = new Date();
       const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
       const formattedStamp = `${dateStr}, ${timeStr}`;
 
-      const upiLink = `upi://pay?pa=${encodeURIComponent(merchant.upi)}&pn=${encodeURIComponent(merchant.name)}&am=${numericAmount.toFixed(2)}&cu=INR`;
+      const upiLink = `upi://pay?pa=${encodeURIComponent(merchant.upi)}&pn=${encodeURIComponent(merchant.name)}&am=${qrAmount.toFixed(2)}&cu=INR`;
 
       lastGeneratedQrData = {
         merchantName: merchant.name,
         merchantUpi: merchant.upi,
         merchantPhone: merchant.phone || '',
-        amount: numericAmount,
+        amount: qrAmount,
         upiLink,
         timestamp: now.toISOString(),
         formattedStamp
@@ -2154,7 +2773,16 @@
       document.getElementById('modalPayeeName').textContent = merchant.name;
       document.getElementById('modalPayeeUpi').textContent = merchant.upi;
       document.getElementById('modalDateTimeText').textContent = formattedStamp;
-      document.getElementById('modalAmountDisplay').textContent = formatRupees(numericAmount);
+      document.getElementById('modalAmountDisplay').textContent = formatRupees(qrAmount);
+
+      // Deduct the QR amount from the selected UPI account's credit balance (negative is allowed)
+      const newCredit = roundMoney(getMerchantCredit(merchant) - qrAmount);
+      saveMerchants(merchants.map(m => m.id === merchant.id ? { ...m, credit: newCredit } : m));
+      const remainingEl = document.getElementById('modalRemainingCredit');
+      if (remainingEl) {
+        remainingEl.textContent = formatCredit(newCredit);
+        remainingEl.className = `text-base font-black font-mono ${newCredit < 0 ? 'text-red-500' : 'text-emerald-500'}`;
+      }
 
       const qrContainer = document.getElementById('qrcode');
       qrContainer.innerHTML = '';
@@ -2174,8 +2802,9 @@
         merchantId: merchant.id,
         merchantName: merchant.name,
         merchantUpi: merchant.upi,
-        amount: numericAmount,
-        timestamp: now.toISOString()
+        amount: qrAmount,
+        timestamp: now.toISOString(),
+        creditDeducted: true
       };
       saveHistory([logEntry, ...historyLogs]);
       renderHistory();
@@ -2729,9 +3358,10 @@
         return;
       }
       const filtered = getFilteredHistory();
+      const allPayeeLogs = getPayeeLogsForUpi(currentUpiFilter);
       const total = filtered.reduce((sum, tx) => sum + (parseFloat(tx.amount) || 0), 0);
       const m = merchants.find(item => item.upi === currentUpiFilter);
-      const displayName = m ? m.name : (filtered[0]?.merchantName || currentUpiFilterLabel);
+      const displayName = m ? m.name : (filtered[0]?.merchantName || allPayeeLogs[0]?.merchantName || currentUpiFilterLabel);
       const mIdx = merchants.findIndex(item => item.upi === currentUpiFilter);
 
       document.getElementById('filteredUpiAvatar').textContent = getInitials(displayName);
@@ -2742,7 +3372,22 @@
       document.getElementById('filteredUpiCount').textContent = `${filtered.length} payment${filtered.length === 1 ? '' : 's'}`;
       document.getElementById('filteredUpiTotal').textContent = formatRupees(total);
 
+      const delBtn = document.getElementById('deleteFilteredPayeeLogsBtn');
+      if (delBtn) {
+        const none = allPayeeLogs.length === 0;
+        delBtn.disabled = none;
+        delBtn.classList.toggle('opacity-40', none);
+        delBtn.classList.toggle('cursor-not-allowed', none);
+        delBtn.title = none ? 'No logs to delete for this payee' : `Delete all ${allPayeeLogs.length} log${allPayeeLogs.length === 1 ? '' : 's'} for this payee`;
+      }
+
       card.classList.remove('hidden');
+    }
+
+    function getPayeeLogsForUpi(upi) {
+      if (!upi || upi === 'all') return [];
+      const merchant = merchants.find(item => item.upi === upi);
+      return historyLogs.filter(tx => tx && (tx.merchantUpi === upi || (merchant && tx.merchantId === merchant.id)));
     }
 
     function renderHistory() {
@@ -2807,7 +3452,15 @@
     };
     window.confirmDeleteLog = function () {
       if (!pendingDeleteLogId) return;
-      saveHistory(historyLogs.filter(tx => tx.id !== pendingDeleteLogId));
+      const tx = historyLogs.find(item => item.id === pendingDeleteLogId);
+      let refunded = false;
+      if (tx && tx.creditDeducted === true) {
+        const m = findCreditMerchantForTransaction(tx);
+        if (m) {
+          refunded = adjustMerchantsCredit(new Map([[m.id, roundMoney(tx.amount)]]));
+        }
+      }
+      saveHistory(historyLogs.filter(item => item.id !== pendingDeleteLogId));
       renderHistory();
       updateTodayTotal();
       updateFilteredUpiEarningsCard();
@@ -2815,18 +3468,103 @@
         renderCompactTransactionList();
       }
       closeDeleteLogModal();
-      showToast('🗑️ Log entry deleted');
+      showToast(refunded ? '🗑️ Log deleted & credit refunded' : '🗑️ Log entry deleted');
+    };
+
+    window.openDeletePayeeLogsModal = function () {
+      if (!currentUpiFilter || currentUpiFilter === 'all') return;
+      const logs = getPayeeLogsForUpi(currentUpiFilter);
+      if (logs.length === 0) {
+        showToast('ℹ️ No transaction logs to delete for this payee');
+        return;
+      }
+      const merchant = merchants.find(item => item.upi === currentUpiFilter);
+      const displayName = merchant ? merchant.name : (logs[0]?.merchantName || currentUpiFilterLabel);
+      const total = roundMoney(logs.reduce((sum, tx) => sum + (parseFloat(tx.amount) || 0), 0));
+
+      let refundTotal = 0;
+      let trackedCount = 0;
+      logs.forEach(tx => {
+        if (tx.creditDeducted !== true) return;
+        trackedCount++;
+        const m = findCreditMerchantForTransaction(tx);
+        const amt = roundMoney(tx.amount);
+        if (!m || amt <= 0) return;
+        refundTotal = roundMoney(refundTotal + amt);
+      });
+
+      pendingDeletePayeeLogsUpi = currentUpiFilter;
+      document.getElementById('deletePayeeLogsPayee').textContent = `${displayName} (${currentUpiFilter})`;
+      document.getElementById('deletePayeeLogsSummary').textContent = `${logs.length} log${logs.length === 1 ? '' : 's'} • ${formatRupees(total)} total (all dates)`;
+      document.getElementById('deletePayeeLogsCreditNote').textContent = refundTotal > 0
+        ? `${formatCredit(refundTotal)} will be refunded to the payee credit balance.`
+        : (trackedCount > 0 ? 'No credit refund — the payee credit account could not be found.' : 'No credit refund — no tracked QR deductions in these logs.');
+      openModalById('deletePayeeLogsModal', 'deletePayeeLogsModalCard');
+    };
+
+    window.closeDeletePayeeLogsModal = function () {
+      pendingDeletePayeeLogsUpi = null;
+      closeModalById('deletePayeeLogsModal', 'deletePayeeLogsModalCard');
+    };
+
+    window.confirmDeletePayeeLogs = function () {
+      const upi = pendingDeletePayeeLogsUpi;
+      if (!upi || upi === 'all') return;
+      const logs = getPayeeLogsForUpi(upi);
+      if (logs.length === 0) {
+        closeDeletePayeeLogsModal();
+        showToast('ℹ️ No transaction logs to delete for this payee');
+        return;
+      }
+
+      const refunds = new Map();
+      let refundTotal = 0;
+      logs.forEach(tx => {
+        if (tx.creditDeducted !== true) return;
+        const m = findCreditMerchantForTransaction(tx);
+        const amt = roundMoney(tx.amount);
+        if (!m || amt <= 0) return;
+        refunds.set(m.id, roundMoney((refunds.get(m.id) || 0) + amt));
+        refundTotal = roundMoney(refundTotal + amt);
+      });
+      if (refunds.size > 0) adjustMerchantsCredit(refunds);
+
+      const doomed = new Set(logs);
+      saveHistory(historyLogs.filter(tx => !doomed.has(tx)));
+      renderHistory();
+      updateTodayTotal();
+      updateFilteredUpiEarningsCard();
+      populateHistoryUpiFilter();
+      if (!document.getElementById('filteredEarningsDetailsModal')?.classList.contains('hidden')) {
+        renderCompactTransactionList();
+      }
+      closeDeletePayeeLogsModal();
+      const countLabel = `${logs.length} log${logs.length === 1 ? '' : 's'}`;
+      showToast(refundTotal > 0
+        ? `🗑️ ${countLabel} deleted · ${formatCredit(refundTotal)} refunded to credit`
+        : `🗑️ ${countLabel} deleted for this payee`);
     };
 
     window.openClearHistoryModal = () => openModalById('clearHistoryModal', 'clearHistoryModalCard');
     window.closeClearHistoryModal = () => closeModalById('clearHistoryModal', 'clearHistoryModalCard');
     window.confirmClearHistory = function () {
+      const refunds = new Map();
+      let refundedLogs = 0;
+      historyLogs.forEach(tx => {
+        if (!tx || tx.creditDeducted !== true) return;
+        const m = findCreditMerchantForTransaction(tx);
+        const amt = roundMoney(tx.amount);
+        if (!m || amt <= 0) return;
+        refunds.set(m.id, roundMoney((refunds.get(m.id) || 0) + amt));
+        refundedLogs++;
+      });
+      if (refunds.size > 0) adjustMerchantsCredit(refunds);
       saveHistory([]);
       renderHistory();
       updateTodayTotal();
       updateFilteredUpiEarningsCard();
       closeClearHistoryModal();
-      showToast('🗑️ Transaction history cleared');
+      showToast(refundedLogs > 0 ? '🗑️ History cleared & credit balances refunded' : '🗑️ Transaction history cleared');
     };
 
     window.exportHistoryCSV = function () {
@@ -3084,10 +3822,21 @@
 
     window.saveEditLog = function () {
       const id = document.getElementById('editLogId').value;
-      const newAmt = parseFloat(document.getElementById('editLogAmount').value);
-      if (!newAmt || newAmt <= 0) {
+      const parsedAmount = parseFloat(document.getElementById('editLogAmount').value);
+      if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
         showToast('⚠️ Enter a valid amount greater than ₹0');
         return;
+      }
+      const newAmt = roundMoney(parsedAmount);
+      const existing = historyLogs.find(tx => tx.id === id);
+      let adjusted = false;
+      if (existing && existing.creditDeducted === true) {
+        const oldAmt = roundMoney(existing.amount);
+        const m = findCreditMerchantForTransaction(existing);
+        if (m && oldAmt !== newAmt) {
+          // Old amount was deducted; return the difference (negative when the new amount is higher)
+          adjusted = adjustMerchantsCredit(new Map([[m.id, roundMoney(oldAmt - newAmt)]]));
+        }
       }
       const updated = historyLogs.map(tx => tx.id === id ? { ...tx, amount: newAmt } : tx);
       saveHistory(updated);
@@ -3098,7 +3847,7 @@
         renderCompactTransactionList();
       }
       closeEditLogModal();
-      showToast('✅ Transaction amount updated');
+      showToast(adjusted ? '✅ Amount updated & credit balance adjusted' : '✅ Transaction amount updated');
     };
 
     // About, PWA & Cloud Backup Modals
@@ -3202,6 +3951,8 @@
               saveMerchants(merchants);
             }
             renderMerchantList(document.getElementById('merchantSearch')?.value || '');
+            renderCreditAccounts();
+            refreshCreditAccountModal();
             populateHistoryUpiFilter();
           }
         }
@@ -3216,6 +3967,7 @@
             renderHistory();
             updateTodayTotal();
             updateFilteredUpiEarningsCard();
+            refreshCreditAccountModal();
             populateHistoryUpiFilter();
           }
         }
@@ -3225,6 +3977,8 @@
           if (sData) {
             if (sData.theme) applyThemeUI(sData.theme);
             if (typeof sData.hideSearchPayee === 'boolean') applySearchVisibilityUI(sData.hideSearchPayee);
+            if (typeof sData.showBroadcastMessage === 'boolean') applyBroadcastVisibilityUI(sData.showBroadcastMessage);
+            if (typeof sData.creditSortMode === 'string') applyCreditSortMode(sData.creditSortMode);
             if (typeof sData.broadcastMessage === 'string') {
               broadcastMessage = sData.broadcastMessage;
               const bInput = document.getElementById('broadcastMessageInput');
@@ -3266,6 +4020,8 @@
           saveMerchants(merchants);
         }
         renderMerchantList(document.getElementById('merchantSearch')?.value || '');
+        renderCreditAccounts();
+        refreshCreditAccountModal();
         populateHistoryUpiFilter();
         updateCloudStatusUI('Synced ✓', true);
       }, () => {
@@ -3283,6 +4039,7 @@
           renderHistory();
           updateTodayTotal();
           updateFilteredUpiEarningsCard();
+          refreshCreditAccountModal();
           populateHistoryUpiFilter();
         }
       }, () => {});
@@ -3292,6 +4049,8 @@
           const s = snapshot.val();
           if (s.theme) applyThemeUI(s.theme);
           if (typeof s.hideSearchPayee === 'boolean') applySearchVisibilityUI(s.hideSearchPayee);
+          if (typeof s.showBroadcastMessage === 'boolean') applyBroadcastVisibilityUI(s.showBroadcastMessage);
+          if (typeof s.creditSortMode === 'string') applyCreditSortMode(s.creditSortMode);
           if (typeof s.broadcastMessage === 'string') {
             broadcastMessage = s.broadcastMessage;
             const bInput = document.getElementById('broadcastMessageInput');
@@ -3307,12 +4066,15 @@
       initPWAInfrastructure();
       applyThemeUI('platinum');
       applySearchVisibilityUI(true);
+      applyBroadcastVisibilityUI(true);
 
       try {
         const cachedSettings = JSON.parse(localStorage.getItem(LOCAL_SETTINGS_KEY) || 'null');
         if (cachedSettings) {
           if (cachedSettings.theme) applyThemeUI(cachedSettings.theme);
           if (typeof cachedSettings.hideSearchPayee === 'boolean') applySearchVisibilityUI(cachedSettings.hideSearchPayee);
+          if (typeof cachedSettings.showBroadcastMessage === 'boolean') applyBroadcastVisibilityUI(cachedSettings.showBroadcastMessage);
+          if (typeof cachedSettings.creditSortMode === 'string') applyCreditSortMode(cachedSettings.creditSortMode);
           if (typeof cachedSettings.broadcastMessage === 'string') {
             broadcastMessage = cachedSettings.broadcastMessage;
             const bInput = document.getElementById('broadcastMessageInput');
@@ -3333,6 +4095,7 @@
       }
 
       renderMerchantList();
+      renderCreditAccounts();
       loadHistory();
       populateHistoryUpiFilter();
 

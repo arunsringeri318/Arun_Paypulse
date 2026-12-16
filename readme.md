@@ -1,6 +1,6 @@
-# 💳 Paypulse v10.01 | Instant UPI Payment QR POS Terminal
+# 💳 Paypulse v12c | Instant UPI Payment QR POS Terminal
 
-![Version](https://img.shields.io/badge/Version-v10.01-indigo?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v12c-indigo?style=for-the-badge)
 ![PWA Ready](https://img.shields.io/badge/PWA-Installable-emerald?style=for-the-badge)
 ![Firebase RTDB](https://img.shields.io/badge/Cloud_Sync-Firebase_RTDB-amber?style=for-the-badge)
 ![Single File Architecture](https://img.shields.io/badge/Architecture-Single_File_HTML5-blue?style=for-the-badge)
@@ -28,11 +28,12 @@
 - **Bulk Operations & Backups**:
   - Add single or bulk payees via comma-separated lines (`UPI_ID, Business Name, Phone`).
   - Import and export payee lists in `.json` or `.csv` formats.
+- **UPI Credit Accounts**: Credit balances live on each payee account. QR generation deducts the amount from the active account (negative balances are allowed), and a red 3-dots sort button on the credit strip sorts tiles by Default Order, Recently Deducted, Credit High→Low, Credit Low→High, Name A→Z / Z→A, or UPI ID A→Z. Clicking a credit tile opens details, deduction history, and an Add Credit top-up.
 
 ### 📊 Live Earnings Analytics & Transaction Logs
 - **Live Today's Earnings Banner**: Real-time calculation of total generated collections for the current day.
-- **Filtered Payee Earnings Card**: Automatically appears when filtering logs by a specific UPI ID, displaying total revenue and transaction count for that account.
-- **Compact Payee Breakdown Modal**: Click the filtered earnings card to inspect itemized timestamps and amounts, edit recorded amounts, delete entries, or share a formatted text summary report.
+- **Filtered Payee Earnings Card**: Automatically appears when filtering logs by a specific UPI ID, displaying total revenue and transaction count for that account. A red trash icon on the tile deletes all logs (all dates) for that payee after confirmation, refunding credit for tracked QR deductions.
+- **Compact Payee Breakdown Modal**: Click the filtered earnings card to inspect itemized timestamps and amounts, edit recorded amounts, delete entries, or share a formatted text summary report. Editing, deleting, or clearing logs keeps credit balances in sync, while legacy logs never alter credit.
 - **Advanced Filtering & CSV Export**: Filter logs by **All Time**, **Today**, **This Week**, or a custom **From Date → To Date** range, and export records to `.csv`.
 - **1-Click Transaction Reuse**: Reuse any historical log entry to automatically select the payee, populate the exact amount, and scroll back to the terminal.
 
@@ -42,7 +43,7 @@
 - **Live Header Status Indicator**: Real-time connection badge (`Syncing` / `Synced ✓`) and manual `Sync Now` trigger inside the Cloud Backup modal.
 
 ### 🎨 5 Executive Color Themes
-Switch instantly from the header palette menu:
+Switch instantly from **More Options (3-dots menu) → Theme Palette**, which also houses the Broadcast Notice show/hide toggle:
 1. 🛡️ **Platinum Executive** *(Default)* — Clean light slate with vibrant indigo header & colorful avatar badges.
 2. 💎 **Royal Sapphire** — Deep midnight dark mode with glowing indigo accents.
 3. 👑 **Imperial Gold** — Obsidian dark UI with warm amber and gold highlights.
