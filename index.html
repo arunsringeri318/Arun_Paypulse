@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paypulse v12c | POS Terminal</title>
+  <title>Paypulse v12.1 | POS Terminal</title>
 
   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2313/2313039.png">
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2313/2313039.png">
@@ -272,7 +272,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <h1 class="text-sm sm:text-lg font-black tracking-tight leading-none text-white whitespace-nowrap">
-              Paypulse <span class="text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white ml-1">v12c</span>
+              Paypulse <span class="text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white ml-1">v12.1</span>
             </h1>
           </div>
           <p class="text-[10px] sm:text-[11px] opacity-80 mt-0.5 truncate">Instant UPI Payment QR Terminal</p>
@@ -403,7 +403,7 @@
             </button>
 
             <div class="px-3.5 py-1.5 text-[10px] opacity-50 border-t mt-1" style="border-color: var(--border-color);">
-              Paypulse v12c
+              Paypulse v12.1
             </div>
             </div>
 
@@ -1116,6 +1116,12 @@
       <div class="pt-3 border-t border-slate-200/40 dark:border-slate-800/60 mt-3 shrink-0 flex items-center justify-between">
         <span class="text-[10px] opacity-50 hidden sm:inline">Tip: Click ✏️ to edit or 🗑️ to delete</span>
         <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="printFilteredThermalBtn" onclick="requestFilteredEarningsThermalPrint()" class="py-2 px-3 rounded-xl theme-keypad border text-xs font-semibold flex items-center justify-center gap-1.5 transition hover:border-indigo-500/50 shadow-sm" style="border-color: var(--border-color);" title="Print 3-inch thermal earnings statement">
+            <svg class="w-3.5 h-3.5 theme-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span>3″ Print</span>
+          </button>
           <button onclick="shareFilteredEarningsSummary()" class="py-2 px-3.5 rounded-xl theme-keypad border text-xs font-semibold flex items-center justify-center gap-1.5 transition hover:border-indigo-500/50 shadow-sm" style="border-color: var(--border-color);" title="Share Statement Image">
             <svg class="w-3.5 h-3.5 theme-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
@@ -1125,6 +1131,39 @@
           <button onclick="closeFilteredEarningsDetailsModal()" class="py-2 px-5 rounded-xl theme-accent-btn text-white text-xs font-bold shadow-md">Close</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 3-Inch Thermal Print Connection Prompt -->
+  <div id="thermalPrintPromptModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200" style="z-index: 60;">
+    <div class="theme-card-bg border rounded-3xl p-5 max-w-sm w-full shadow-2xl relative transform scale-95 transition-transform duration-200" id="thermalPrintPromptModalCard" style="border-color: var(--border-color);">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold">Connect 3-inch Printer</h3>
+            <p class="text-[10px] opacity-60">Thermal earnings statement</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeThermalPrintPromptModal()" class="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 opacity-60 shrink-0" aria-label="Close printer prompt">✕</button>
+      </div>
+
+      <div class="theme-sub-bg border rounded-2xl p-3 mb-3" style="border-color: var(--border-color);">
+        <div id="thermalPrintPromptPayee" class="text-xs font-extrabold truncate">Payee (upi@bank)</div>
+        <div id="thermalPrintPromptSummary" class="text-[10px] font-mono opacity-70 mt-1 break-words">0 transactions • ₹0.00</div>
+      </div>
+
+      <p id="thermalPrintPromptHint" class="text-[11px] opacity-70 mb-4">No thermal printer is connected. Turn on your 3-inch printer and tap Connect Printer.</p>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="closeThermalPrintPromptModal()" class="flex-1 py-2.5 rounded-xl theme-sub-bg text-xs font-semibold">Cancel</button>
+        <button type="button" id="thermalPrintConnectBtn" onclick="connectFilteredEarningsPrinter()" class="flex-[1.4] py-2.5 rounded-xl theme-accent-btn text-white text-xs font-bold shadow-md disabled:opacity-40 disabled:cursor-not-allowed">Connect Printer</button>
+      </div>
+      <button type="button" id="thermalPrintBrowserBtn" onclick="printFilteredEarningsBrowser()" class="w-full mt-2 py-2 rounded-xl theme-keypad border text-[10px] font-semibold opacity-80 hover:opacity-100 transition" style="border-color: var(--border-color);">Use Browser Print Instead</button>
     </div>
   </div>
 
@@ -1185,7 +1224,7 @@
             <img src="https://cdn-icons-png.flaticon.com/512/2313/2313039.png" alt="Paypulse Logo" class="w-full h-full object-contain">
           </div>
           <div>
-            <h3 class="text-base font-bold leading-tight">Paypulse v12c</h3>
+            <h3 class="text-base font-bold leading-tight">Paypulse v12.1</h3>
             <p class="text-[10px] opacity-70">POS Terminal Edition</p>
           </div>
         </div>
@@ -1206,11 +1245,11 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="theme-sub-bg p-2.5 rounded-xl border" style="border-color: var(--border-color);">
             <div class="text-[9px] uppercase font-bold opacity-60">App Version</div>
-            <div class="text-xs font-bold font-mono theme-accent-text mt-0.5">Paypulse v12c</div>
+            <div class="text-xs font-bold font-mono theme-accent-text mt-0.5">Paypulse v12.1</div>
           </div>
           <div class="theme-sub-bg p-2.5 rounded-xl border" style="border-color: var(--border-color);">
             <div class="text-[9px] uppercase font-bold opacity-60">Build ID</div>
-            <div class="text-xs font-bold font-mono opacity-80 mt-0.5">2026.11.19-v12c</div>
+            <div class="text-xs font-bold font-mono opacity-80 mt-0.5">2026.12.19-v12.1</div>
           </div>
         </div>
       </div>
@@ -3098,7 +3137,7 @@
 
         ctx.fillStyle = '#64748b';
         ctx.font = '18px Inter, sans-serif';
-        ctx.fillText('Generated via Paypulse v12c POS Terminal', 360, 880);
+        ctx.fillText('Generated via Paypulse v12.1 POS Terminal', 360, 880);
 
         resolve(canvas);
       });
@@ -3315,7 +3354,7 @@
 
         // Footer
         ctx.font = '16px Inter, sans-serif';
-        ctx.fillText('Paypulse v12c POS Terminal', width / 2, 602);
+        ctx.fillText('Paypulse v12.1 POS Terminal', width / 2, 602);
 
         // Convert canvas RGBA pixels to 1-bit monochrome ESC/POS GS v 0 raster command
         const imgData = ctx.getImageData(0, 0, width, height).data;
@@ -3405,7 +3444,7 @@
             <div class="amt">INR ${Number(lastGeneratedQrData.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div class="sub">Scan with GPay / PhonePe / Paytm / Any UPI</div>
             <div class="dash"></div>
-            <div class="foot">Paypulse v12c POS Terminal</div>
+            <div class="foot">Paypulse v12.1 POS Terminal</div>
             <script>
               window.onload = function () {
                 setTimeout(function () {
@@ -3444,6 +3483,330 @@
           open3InchPrintWindow();
         }
       }
+    };
+
+    // 3-Inch Thermal Print for Filtered Payee Earnings
+    function getFilteredEarningsPrintContext() {
+      const items = getFilteredHistory();
+      const total = roundMoney(items.reduce((sum, tx) => sum + (parseFloat(tx.amount) || 0), 0));
+      const merchant = merchants.find(item => item.upi === currentUpiFilter);
+      const name = merchant ? merchant.name : (items[0]?.merchantName || currentUpiFilterLabel || 'Payee');
+      const period = document.getElementById('customDropdownTimeLabel')?.textContent || 'All Time';
+      return { items, total, name, upi: currentUpiFilter, period };
+    }
+
+    function isThermalPrinterConnected() {
+      return !!(btPrinterCharacteristic && btPrinterDevice && btPrinterDevice.gatt && btPrinterDevice.gatt.connected);
+    }
+
+    function openThermalPrintPromptModal(ctx) {
+      const data = ctx || getFilteredEarningsPrintContext();
+      const payeeEl = document.getElementById('thermalPrintPromptPayee');
+      const summaryEl = document.getElementById('thermalPrintPromptSummary');
+      const hintEl = document.getElementById('thermalPrintPromptHint');
+      const connectBtn = document.getElementById('thermalPrintConnectBtn');
+      if (payeeEl) payeeEl.textContent = `${data.name} (${data.upi})`;
+      if (summaryEl) {
+        summaryEl.textContent = `${data.items.length} transaction${data.items.length === 1 ? '' : 's'} • ${formatRupees(data.total)} • ${data.period}`;
+      }
+      const bluetoothSupported = !!navigator.bluetooth;
+      if (hintEl) {
+        hintEl.textContent = bluetoothSupported
+          ? 'No thermal printer is connected. Turn on your 3-inch printer and tap Connect Printer.'
+          : 'Bluetooth printing is not available in this browser. Use Browser Print to open the 80mm print view.';
+      }
+      if (connectBtn) {
+        connectBtn.disabled = !bluetoothSupported;
+        connectBtn.textContent = bluetoothSupported ? 'Connect Printer' : 'Bluetooth Unavailable';
+      }
+      openModalById('thermalPrintPromptModal', 'thermalPrintPromptModalCard');
+    }
+
+    window.closeThermalPrintPromptModal = function () {
+      closeModalById('thermalPrintPromptModal', 'thermalPrintPromptModalCard');
+    };
+
+    function escPosBytesFromCanvas(canvas) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const imgData = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+      const bytesPerRow = Math.ceil(width / 8);
+      const rasterSize = bytesPerRow * height;
+      const header = [
+        0x1b, 0x40,
+        0x1d, 0x76, 0x30, 0x00,
+        bytesPerRow & 0xff, (bytesPerRow >> 8) & 0xff,
+        height & 0xff, (height >> 8) & 0xff
+      ];
+      const footer = [0x0a, 0x0a, 0x0a, 0x0a, 0x1d, 0x56, 0x42, 0x00];
+      const output = new Uint8Array(header.length + rasterSize + footer.length);
+      output.set(header, 0);
+      let ptr = header.length;
+      for (let y = 0; y < height; y++) {
+        for (let bx = 0; bx < bytesPerRow; bx++) {
+          let byteVal = 0;
+          for (let bit = 0; bit < 8; bit++) {
+            const x = bx * 8 + bit;
+            if (x >= width) continue;
+            const idx = (y * width + x) * 4;
+            const luminance = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
+            if (luminance < 160) byteVal |= (1 << (7 - bit));
+          }
+          output[ptr++] = byteVal;
+        }
+      }
+      output.set(footer, ptr);
+      return output;
+    }
+
+    function buildFilteredEarningsThermalRasterBytes(ctxData) {
+      const width = 576;
+      const headerHeight = 236;
+      const rowHeight = 42;
+      const footerHeight = 190;
+      const listHeight = ctxData.items.length * rowHeight;
+      const height = headerHeight + listHeight + footerHeight;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#000000';
+
+      const fitCentered = (text, y, maxWidth, maxSize, minSize, fontSuffix) => {
+        let size = maxSize;
+        while (size > minSize) {
+          ctx.font = `bold ${size}px ${fontSuffix || 'Inter, sans-serif'}`;
+          if (ctx.measureText(String(text || '')).width <= maxWidth) break;
+          size -= 2;
+        }
+        ctx.textAlign = 'center';
+        ctx.fillText(String(text || ''), width / 2, y);
+      };
+
+      const dashed = (y, color) => {
+        ctx.strokeStyle = color || '#000000';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(24, y);
+        ctx.lineTo(width - 24, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('PAYPULSE v12.1', width / 2, 28);
+      fitCentered(ctxData.name, 66, width - 56, 34, 18, 'Inter, sans-serif');
+      ctx.font = '18px monospace';
+      ctx.fillText(String(ctxData.upi || '').slice(0, 46), width / 2, 98);
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText('EARNINGS STATEMENT', width / 2, 134);
+      fitCentered(ctxData.period, 162, width - 64, 18, 12, 'Inter, sans-serif');
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText(`Generated: ${new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })}`, width / 2, 190);
+      dashed(212);
+
+      const amountText = (val) => 'INR ' + Number(val || 0).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      for (let i = 0; i < ctxData.items.length; i++) {
+        const tx = ctxData.items[i];
+        const d = new Date(tx.timestamp);
+        const stamp = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }) + '  ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        const rowY = headerHeight + i * rowHeight + 27;
+        ctx.textAlign = 'left';
+        ctx.font = '17px monospace';
+        ctx.fillText(stamp, 30, rowY);
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 19px monospace';
+        ctx.fillText(amountText(tx.amount), width - 30, rowY);
+        ctx.strokeStyle = '#b0b0b0';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(24, headerHeight + (i + 1) * rowHeight - 9);
+        ctx.lineTo(width - 24, headerHeight + (i + 1) * rowHeight - 9);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const footerTop = headerHeight + listHeight;
+      dashed(footerTop);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText(`TRANSACTIONS: ${ctxData.items.length}`, 30, footerTop + 38);
+      ctx.textAlign = 'right';
+      ctx.fillText('TOTAL AMOUNT', width - 30, footerTop + 38);
+
+      ctx.textAlign = 'left';
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText(`Filter: ${String(ctxData.period || '').slice(0, 42)}`, 30, footerTop + 68);
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 32px monospace';
+      ctx.fillText(amountText(ctxData.total), width - 30, footerTop + 78);
+
+      ctx.textAlign = 'center';
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText('Paypulse v12.1 POS Terminal', width / 2, footerTop + 122);
+      ctx.font = '12px Inter, sans-serif';
+      ctx.fillText('Thermal earnings statement', width / 2, footerTop + 146);
+
+      return escPosBytesFromCanvas(canvas);
+    }
+
+    window.requestFilteredEarningsThermalPrint = function () {
+      if (!currentUpiFilter || currentUpiFilter === 'all') {
+        showToast('ℹ️ Select a payee to print its earnings statement');
+        return;
+      }
+      const ctx = getFilteredEarningsPrintContext();
+      if (ctx.items.length === 0) {
+        showToast('ℹ️ No transactions in the active filter to print');
+        return;
+      }
+      if (isThermalPrinterConnected()) {
+        window.printFilteredEarningsThermal();
+      } else {
+        openThermalPrintPromptModal(ctx);
+      }
+    };
+
+    window.printFilteredEarningsThermal = async function () {
+      const ctx = getFilteredEarningsPrintContext();
+      if (ctx.items.length === 0) {
+        showToast('ℹ️ No transactions in the active filter to print');
+        return;
+      }
+      if (!isThermalPrinterConnected()) {
+        openThermalPrintPromptModal(ctx);
+        return;
+      }
+      try {
+        showToast('🖨️ Printing 3-inch earnings statement...');
+        const bytes = buildFilteredEarningsThermalRasterBytes(ctx);
+        await sendEscPosChunks(btPrinterCharacteristic, bytes);
+        showToast('✅ 3-inch earnings statement printed');
+        playBeep();
+      } catch (err) {
+        showToast('⚠️ Printing failed — check the printer connection');
+      }
+    };
+
+    window.connectFilteredEarningsPrinter = async function () {
+      if (!navigator.bluetooth) {
+        showToast('⚠️ Bluetooth printing is not available in this browser');
+        return;
+      }
+      const btn = document.getElementById('thermalPrintConnectBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Connecting...';
+      }
+      try {
+        await connectBluetoothThermalPrinter();
+        window.closeThermalPrintPromptModal();
+        await window.printFilteredEarningsThermal();
+      } catch (err) {
+        if (err?.name === 'NotFoundError') {
+          showToast('⚠️ Printer connection canceled');
+        } else if (err?.name === 'SecurityError' || String(err?.message || '').includes('permissions policy')) {
+          showToast('ℹ️ Bluetooth is blocked here — use Browser Print or open the app in a full tab');
+        } else {
+          showToast('⚠️ Could not connect to the thermal printer');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Connect Printer';
+        }
+      }
+    };
+
+    window.printFilteredEarningsBrowser = function () {
+      const ctx = getFilteredEarningsPrintContext();
+      if (ctx.items.length === 0) {
+        window.closeThermalPrintPromptModal();
+        showToast('ℹ️ No transactions in the active filter to print');
+        return;
+      }
+      const win = window.open('', '_blank', 'width=400,height=650');
+      if (!win) {
+        showToast('⚠️ Allow pop-ups to open the 3-inch print view');
+        return;
+      }
+      window.closeThermalPrintPromptModal();
+      const rows = ctx.items.map(tx => {
+        const d = new Date(tx.timestamp);
+        const stamp = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }) + ' ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        return `<div class="row"><span class="date">${escapeHtml(stamp)}</span><span class="amt">${escapeHtml(formatRupees(tx.amount))}</span></div>`;
+      }).join('');
+      const generated = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>3-Inch Thermal Earnings Statement</title>
+          <style>
+            @page { size: 80mm auto; margin: 2mm; }
+            html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+            body { width: 76mm; margin: 0 auto; padding: 3mm 2mm; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+            .center { text-align: center; }
+            .name { font-size: 16px; font-weight: 800; line-height: 1.2; word-break: break-word; }
+            .upi { font-size: 11px; margin-top: 2px; word-break: break-all; }
+            .label { font-size: 10px; margin-top: 2px; }
+            .dash { border-top: 1px dashed #000; margin: 7px 0; }
+            .row { display: flex; justify-content: space-between; gap: 3mm; padding: 2px 0; border-bottom: 1px dotted #888; font-size: 10px; }
+            .row .date { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 47mm; }
+            .row .amt { font-weight: 700; white-space: nowrap; }
+            .totals { display: flex; justify-content: space-between; gap: 3mm; margin-top: 7px; font-size: 11px; }
+            .total-label { font-weight: 700; }
+            .total-amt { font-size: 16px; font-weight: 900; }
+            .foot { text-align: center; font-size: 9px; margin-top: 7px; }
+          </style>
+        </head>
+        <body>
+          <div class="center">
+            <div class="name">${escapeHtml(ctx.name)}</div>
+            <div class="upi">${escapeHtml(ctx.upi)}</div>
+            <div class="label">EARNINGS STATEMENT</div>
+            <div class="label">Filter: ${escapeHtml(ctx.period)}</div>
+          </div>
+          <div class="dash"></div>
+          ${rows}
+          <div class="dash"></div>
+          <div class="totals">
+            <span class="total-label">TRANSACTIONS</span>
+            <span>${ctx.items.length}</span>
+          </div>
+          <div class="totals">
+            <span class="total-label">TOTAL AMOUNT</span>
+            <span class="total-amt">${escapeHtml(formatRupees(ctx.total))}</span>
+          </div>
+          <div class="dash"></div>
+          <div class="foot">Generated: ${escapeHtml(generated)}</div>
+          <div class="foot">Paypulse v12.1 POS Terminal</div>
+          <script>
+            window.onload = function () {
+              setTimeout(function () {
+                window.print();
+                window.close();
+              }, 250);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      showToast('🖨️ Opening 3-inch thermal print view...');
     };
 
     // Transaction History Filtering & Analytics
@@ -3985,7 +4348,7 @@
       ctx.fillStyle = '#64748b';
       ctx.font = '16px Inter, sans-serif';
       const extraNote = items.length > displayItems.length ? ` (Showing latest ${displayItems.length} of ${items.length})` : '';
-      ctx.fillText(`Paypulse v12c POS Terminal${extraNote}`, canvas.width / 2, canvas.height - 46);
+      ctx.fillText(`Paypulse v12.1 POS Terminal${extraNote}`, canvas.width / 2, canvas.height - 46);
 
       return canvas;
     }
@@ -4128,7 +4491,7 @@
       try {
         const manifest = {
           id: 'paypulse-pos-v12c',
-          name: 'Paypulse v12c POS Terminal',
+          name: 'Paypulse v12.1 POS Terminal',
           short_name: 'Paypulse',
           start_url: window.location.href,
           display: 'standalone',
