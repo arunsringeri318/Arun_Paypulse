@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paypulse v12.1 | POS Terminal</title>
+  <title>Paypulse v13.0 | POS Terminal</title>
 
   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2313/2313039.png">
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2313/2313039.png">
@@ -272,7 +272,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <h1 class="text-sm sm:text-lg font-black tracking-tight leading-none text-white whitespace-nowrap">
-              Paypulse <span class="text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white ml-1">v12.1</span>
+              Paypulse <span class="text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md bg-white/20 text-white ml-1">v13.0</span>
             </h1>
           </div>
           <p class="text-[10px] sm:text-[11px] opacity-80 mt-0.5 truncate">Instant UPI Payment QR Terminal</p>
@@ -403,7 +403,7 @@
             </button>
 
             <div class="px-3.5 py-1.5 text-[10px] opacity-50 border-t mt-1" style="border-color: var(--border-color);">
-              Paypulse v12.1
+              Paypulse v13.0
             </div>
             </div>
 
@@ -618,6 +618,10 @@
           </div>
           <div id="amountError" class="text-red-500 text-xs font-bold mt-1.5 hidden animate-bounce">
             ⚠️ Please enter a valid amount greater than ₹0
+          </div>
+          <div id="amountRangeHint" class="hidden text-[10px] font-bold mt-2 px-2.5 py-1 rounded-lg theme-sub-bg border inline-flex items-center gap-1.5" style="border-color: var(--border-color);">
+            <span class="opacity-60 font-semibold">Allowed range:</span>
+            <span id="amountRangeHintText" class="font-mono theme-accent-text">No limit</span>
           </div>
         </div>
 
@@ -1253,7 +1257,7 @@
             <img src="https://cdn-icons-png.flaticon.com/512/2313/2313039.png" alt="Paypulse Logo" class="w-full h-full object-contain">
           </div>
           <div>
-            <h3 class="text-base font-bold leading-tight">Paypulse v12.1</h3>
+            <h3 class="text-base font-bold leading-tight">Paypulse v13.0</h3>
             <p class="text-[10px] opacity-70">POS Terminal Edition</p>
           </div>
         </div>
@@ -1274,11 +1278,11 @@
         <div class="grid grid-cols-2 gap-2">
           <div class="theme-sub-bg p-2.5 rounded-xl border" style="border-color: var(--border-color);">
             <div class="text-[9px] uppercase font-bold opacity-60">App Version</div>
-            <div class="text-xs font-bold font-mono theme-accent-text mt-0.5">Paypulse v12.1</div>
+            <div class="text-xs font-bold font-mono theme-accent-text mt-0.5">Paypulse v13.0</div>
           </div>
           <div class="theme-sub-bg p-2.5 rounded-xl border" style="border-color: var(--border-color);">
             <div class="text-[9px] uppercase font-bold opacity-60">Build ID</div>
-            <div class="text-xs font-bold font-mono opacity-80 mt-0.5">2026.12.19-v12.1</div>
+            <div class="text-xs font-bold font-mono opacity-80 mt-0.5">2026.12.28-v13.0</div>
           </div>
         </div>
       </div>
@@ -1369,7 +1373,7 @@
 
   <!-- MODAL: Edit Available Credit Balance -->
   <div id="editCreditModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200" style="z-index: 60;">
-    <div class="theme-card-bg border rounded-3xl p-5 max-w-sm w-full shadow-2xl relative transform scale-95 transition-transform duration-200" id="editCreditModalCard" style="border-color: var(--border-color);">
+    <div class="theme-card-bg border rounded-3xl p-5 max-w-sm w-full shadow-2xl relative transform scale-95 transition-transform duration-200 max-h-[92vh] overflow-y-auto" id="editCreditModalCard" style="border-color: var(--border-color);">
       <div class="flex items-start justify-between gap-2 mb-3">
         <div class="min-w-0">
           <h3 class="text-sm font-extrabold">Edit Available Credit</h3>
@@ -1383,9 +1387,36 @@
         <span id="editCreditCurrentValue" class="block text-2xl font-black font-mono text-emerald-500 mt-0.5 break-all">₹0.00</span>
       </div>
 
+      <label for="editCreditAddInput" class="block text-[10px] uppercase font-bold opacity-60 tracking-wider mb-1.5">Add to Credit (₹)</label>
+      <input type="number" inputmode="decimal" step="0.01" id="editCreditAddInput" oninput="syncEditCreditFields('add')" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveEditedCredit();}" placeholder="e.g. 500 (blank = no change)" class="w-full theme-card-bg border rounded-xl px-3 py-2.5 text-sm font-mono font-bold focus:outline-none mb-3" style="border-color: var(--border-color); color: var(--text-main);">
+
       <label for="editCreditInput" class="block text-[10px] uppercase font-bold opacity-60 tracking-wider mb-1.5">New Available Credit (₹)</label>
-      <input type="number" inputmode="decimal" step="0.01" id="editCreditInput" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveEditedCredit();}" placeholder="e.g. 1500 or -250" class="w-full theme-card-bg border rounded-xl px-3 py-2.5 text-sm font-mono font-bold focus:outline-none" style="border-color: var(--border-color); color: var(--text-main);">
-      <p class="text-[10px] opacity-60 mt-1.5 mb-4">Sets the exact available credit. Negative values are allowed.</p>
+      <input type="number" inputmode="decimal" step="0.01" id="editCreditInput" oninput="syncEditCreditFields('exact')" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveEditedCredit();}" placeholder="e.g. 1500 or -250" class="w-full theme-card-bg border rounded-xl px-3 py-2.5 text-sm font-mono font-bold focus:outline-none" style="border-color: var(--border-color); color: var(--text-main);">
+      <p class="text-[10px] opacity-60 mt-1.5">Sets the exact available credit. Negative values are allowed. Editing it updates Add to Credit automatically.</p>
+
+      <div class="theme-sub-bg border rounded-2xl p-3 mt-3" style="border-color: var(--border-color);">
+        <span class="block text-[10px] uppercase font-bold opacity-60 tracking-wider">Calculated New Available Credit</span>
+        <span id="editCreditCalculatedValue" class="block text-2xl font-black font-mono mt-0.5 break-all text-emerald-500">₹0.00</span>
+        <p id="editCreditCalculationNote" class="text-[10px] opacity-65 mt-1 font-mono">₹0.00 + ₹0.00 = ₹0.00</p>
+      </div>
+
+      <div class="mt-3 mb-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="block text-[10px] uppercase font-bold opacity-60 tracking-wider">QR Amount Range (₹)</span>
+          <span id="editCreditRangePreview" class="text-[10px] font-mono font-bold theme-accent-text">No limit</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <div>
+            <label for="editCreditMinInput" class="block text-[10px] font-semibold opacity-60 mb-1">Minimum</label>
+            <input type="number" inputmode="decimal" min="0" step="0.01" id="editCreditMinInput" oninput="updateEditCreditRangePreview()" placeholder="No min" class="w-full theme-card-bg border rounded-xl px-3 py-2 text-xs font-mono font-bold focus:outline-none" style="border-color: var(--border-color); color: var(--text-main);">
+          </div>
+          <div>
+            <label for="editCreditMaxInput" class="block text-[10px] font-semibold opacity-60 mb-1">Maximum</label>
+            <input type="number" inputmode="decimal" min="0" step="0.01" id="editCreditMaxInput" oninput="updateEditCreditRangePreview()" placeholder="No max" class="w-full theme-card-bg border rounded-xl px-3 py-2 text-xs font-mono font-bold focus:outline-none" style="border-color: var(--border-color); color: var(--text-main);">
+          </div>
+        </div>
+        <p class="text-[10px] opacity-60 mt-1.5">Optional per-UPI limits for QR amount entry. Leave blank for no limit.</p>
+      </div>
 
       <div class="flex items-center gap-2">
         <button type="button" onclick="closeEditCreditModal()" class="flex-1 py-2.5 rounded-xl theme-sub-bg text-xs font-semibold">Cancel</button>
@@ -1501,7 +1532,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const RTDB_URL = "https://paypulse-a855a-default-rtdb.firebaseio.com";
     const rawAppId = typeof __app_id !== 'undefined' ? __app_id : 'paypulse-a855a';
@@ -1533,16 +1564,24 @@
     let restPollTimer = null;
     let isSavingMerchants = false;
     let lastMerchantSaveAt = 0;
+    let pendingMerchantOps = [];
+    let merchantSaveInFlight = false;
+    let merchantRetryTimer = null;
+    let merchantMutationSeq = 0;
+    let lastMerchantWriteUpdatedAt = '';
     let isSavingHistory = false;
     let lastHistorySaveAt = 0;
     let lastHistoryWriteUpdatedAt = '';
-    let pendingHistoryPayload = null;
+    let pendingHistoryOps = [];
     let historySaveInFlight = false;
     let historyRetryTimer = null;
+    let historyMutationSeq = 0;
 
     const LOCAL_MERCHANTS_KEY = 'paypulse_merchants_order_v12c';
     const LOCAL_HISTORY_KEY = 'paypulse_history_v12c';
     const LOCAL_SETTINGS_KEY = 'paypulse_settings_v12c';
+    const LOCAL_PENDING_HISTORY_KEY = 'paypulse_pending_history_ops_v12c';
+    const LOCAL_PENDING_MERCHANTS_KEY = 'paypulse_pending_merchant_ops_v12c';
 
     const DEFAULT_MERCHANTS = [
       { id: 'm1', name: 'Arun Traders Main', upi: 'aruntraders@okicici', phone: '8105104599', order: 0, credit: 0 },
@@ -1566,6 +1605,7 @@
     let lastGeneratedQrData = null;
     let openCreditAccountId = null;
     let editingCreditMerchantId = null;
+    let editingCreditCreditMode = 'exact';
     let creditSortMode = 'default';
 
     const CREDIT_SORT_OPTIONS = [
@@ -1617,6 +1657,17 @@
       const num = Number(val);
       if (!Number.isFinite(num)) return 0;
       return Math.round((num + Number.EPSILON) * 100) / 100;
+    }
+
+    function createUniqueTxId() {
+      let suffix = '';
+      try {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          suffix = window.crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+        }
+      } catch (e) {}
+      if (!suffix) suffix = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      return 'tx_' + Date.now() + '_' + suffix;
     }
 
     function getMerchantCredit(merchant) {
@@ -1712,12 +1763,225 @@
       return copy.map((item, idx) => ({ ...item, credit: getMerchantCredit(item), order: idx }));
     }
 
-    function saveMerchants(data) {
+    function extractMerchantsFromCloud(data) {
+      if (!data || typeof data !== 'object') return null;
+      if (Array.isArray(data.list)) return data.list;
+      if (Array.isArray(data)) return data;
+      // Firebase RTDB omits empty arrays; empty:true distinguishes a cleared list from a missing node.
+      if (data.empty === true) return [];
+      if (data.updatedAt && !Object.prototype.hasOwnProperty.call(data, 'list')) return [];
+      return null;
+    }
+
+    function applyMerchantOpsToPayload(rawData, ops) {
+      let list = (extractMerchantsFromCloud(rawData) || []).map(m => ({ ...m }));
+      for (const op of ops) {
+        if (op.type === 'delete') {
+          list = list.filter(m => m.id !== op.id);
+        } else if (op.type === 'upsert') {
+          const idx = list.findIndex(m => m.id === op.merchant.id);
+          if (idx >= 0) list[idx] = { ...op.merchant };
+          else list.push({ ...op.merchant });
+        } else if (op.type === 'patch') {
+          const idx = list.findIndex(m => m.id === op.id);
+          if (idx >= 0) {
+            const target = { ...list[idx] };
+            Object.keys(op.fields || {}).forEach(key => {
+              if (op.fields[key] === null || op.fields[key] === undefined) delete target[key];
+              else target[key] = op.fields[key];
+            });
+            list[idx] = target;
+          }
+        } else if (op.type === 'creditDelta') {
+          const idx = list.findIndex(m => m.id === op.id);
+          if (idx >= 0) list[idx] = { ...list[idx], credit: roundMoney(getMerchantCredit(list[idx]) + op.delta) };
+        } else if (op.type === 'creditSet') {
+          const idx = list.findIndex(m => m.id === op.id);
+          if (idx >= 0) list[idx] = { ...list[idx], credit: roundMoney(op.value) };
+        }
+      }
+      const normalized = normalizeMerchantOrder(list);
+      let updatedAt = new Date().toISOString();
+      if (rawData && typeof rawData.updatedAt === 'string' && updatedAt <= rawData.updatedAt) {
+        const lastMs = Date.parse(rawData.updatedAt);
+        updatedAt = new Date((Number.isFinite(lastMs) ? lastMs : Date.now()) + 1).toISOString();
+      }
+      return { list: normalized, empty: normalized.length === 0, updatedAt };
+    }
+
+    function computeMerchantOps(prevList, nextList, opts = {}) {
+      const ops = [];
+      const prevById = new Map((prevList || []).map(m => [m.id, m]));
+      const nextById = new Map((nextList || []).map(m => [m.id, m]));
+      for (const [id] of prevById) {
+        if (!nextById.has(id)) ops.push({ type: 'delete', id });
+      }
+      const skipKeys = new Set(['id', 'credit']);
+      for (const m of (nextList || [])) {
+        const p = prevById.get(m.id);
+        if (!p) {
+          ops.push({ type: 'upsert', merchant: { ...m } });
+          continue;
+        }
+        if (opts.forceUpsertAll) ops.push({ type: 'upsert', merchant: { ...m } });
+        const patch = {};
+        const keys = new Set([...Object.keys(p), ...Object.keys(m)]);
+        for (const key of keys) {
+          if (skipKeys.has(key)) continue;
+          if (JSON.stringify(p[key]) !== JSON.stringify(m[key])) {
+            patch[key] = m[key] === undefined ? null : m[key];
+          }
+        }
+        if (Object.keys(patch).length > 0) ops.push({ type: 'patch', id: m.id, fields: patch });
+        const prevCredit = roundMoney(getMerchantCredit(p));
+        const nextCredit = roundMoney(getMerchantCredit(m));
+        if (Array.isArray(opts.exactCreditIds) && opts.exactCreditIds.includes(m.id)) {
+          ops.push({ type: 'creditSet', id: m.id, value: nextCredit });
+        } else if (nextCredit !== prevCredit) {
+          ops.push({ type: 'creditDelta', id: m.id, delta: roundMoney(nextCredit - prevCredit) });
+        }
+      }
+      // If forceUpsertAll was requested, avoid duplicating patch entries for the same merchants
+      if (opts.forceUpsertAll) return ops.filter(op => op.type !== 'patch' && op.type !== 'creditDelta');
+      return ops;
+    }
+
+    async function restConditionalMerge(url, ops, applyFn, fallbackBase) {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        let getRes = null;
+        let current = null;
+        let etag = '';
+        let fallbackDirect = false;
+        try {
+          getRes = await fetch(url, {
+            headers: { 'X-Firebase-ETag': 'true' },
+            cache: 'no-store'
+          });
+          if (getRes && getRes.ok) {
+            try { current = await getRes.json(); } catch (e) {}
+            try {
+              etag = (typeof getRes.headers?.get === 'function' && (getRes.headers.get('ETag') || getRes.headers.get('etag'))) || '';
+            } catch (e) {}
+          } else if (!getRes || getRes.status !== 404) {
+            // Could not read the current node (older proxy / offline mock): fall back to a direct write.
+            fallbackDirect = true;
+          }
+        } catch (getErr) {
+          fallbackDirect = true;
+        }
+        const payload = applyFn(fallbackDirect ? (fallbackBase || null) : current, ops);
+        const headers = { 'Content-Type': 'application/json' };
+        if (etag && !fallbackDirect) headers['If-Match'] = etag;
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(payload)
+        });
+        if (putRes && putRes.status === 412) continue;
+        if (!putRes || !putRes.ok) throw new Error('HTTP ' + (putRes?.status || 'put-failed'));
+        return payload;
+      }
+      throw new Error('ETAG_CONFLICT');
+    }
+
+    function savePendingMerchantOps() {
+      try {
+        if (pendingMerchantOps.length > 0) localStorage.setItem(LOCAL_PENDING_MERCHANTS_KEY, JSON.stringify(pendingMerchantOps));
+        else localStorage.removeItem(LOCAL_PENDING_MERCHANTS_KEY);
+      } catch (e) {}
+    }
+
+    function applyCloudMerchantsData(data, opts = {}) {
+      const base = extractMerchantsFromCloud(data);
+      if (base === null) return false;
+      const incomingUpdatedAt = typeof data?.updatedAt === 'string' ? data.updatedAt : '';
+      if (!opts.force && incomingUpdatedAt && lastMerchantWriteUpdatedAt && incomingUpdatedAt < lastMerchantWriteUpdatedAt) {
+        return false;
+      }
+      let merged = base;
+      if (pendingMerchantOps.length > 0) {
+        merged = applyMerchantOpsToPayload(data, pendingMerchantOps).list;
+      }
+      merchants = normalizeMerchantOrder(merged);
+      if (incomingUpdatedAt && !opts.keepLocalTimestamp) lastMerchantWriteUpdatedAt = incomingUpdatedAt;
+      try {
+        localStorage.setItem(LOCAL_MERCHANTS_KEY, JSON.stringify(merchants));
+      } catch (e) {}
+      renderMerchantList(document.getElementById('merchantSearch')?.value || '');
+      renderCreditAccounts();
+      refreshCreditAccountModal();
+      populateHistoryUpiFilter();
+      updateAmountRangeHint();
+      return true;
+    }
+
+    async function flushMerchantSaveQueue() {
+      if (merchantSaveInFlight) return;
+      if (pendingMerchantOps.length === 0) {
+        isSavingMerchants = false;
+        return;
+      }
+      const ops = pendingMerchantOps.slice();
+      merchantSaveInFlight = true;
+      isSavingMerchants = true;
+      let ok = false;
+      let committedData = null;
+      try {
+        const url = `${RTDB_URL}/artifacts/${appId}/public/data/merchants.json`;
+        const fallbackBase = { list: merchants.map(item => ({ ...item })), updatedAt: lastMerchantWriteUpdatedAt };
+        if (useRestFallback || !currentUser) {
+          committedData = await restConditionalMerge(url, ops, applyMerchantOpsToPayload, fallbackBase);
+        } else {
+          try {
+            const result = await runTransaction(ref(db, `artifacts/${appId}/public/data/merchants`), (current) => applyMerchantOpsToPayload(current, ops));
+            committedData = result?.snapshot?.val?.() ?? null;
+          } catch (sdkErr) {
+            useRestFallback = true;
+            committedData = await restConditionalMerge(url, ops, applyMerchantOpsToPayload, fallbackBase);
+          }
+        }
+        ok = true;
+      } catch (err) {
+        console.error('REST sync error:', err);
+      } finally {
+        merchantSaveInFlight = false;
+        if (ok) {
+          pendingMerchantOps.splice(0, ops.length);
+          savePendingMerchantOps();
+          if (committedData && extractMerchantsFromCloud(committedData) !== null) {
+            const committedStamp = typeof committedData.updatedAt === 'string' ? committedData.updatedAt : '';
+            if (committedStamp && committedStamp > lastMerchantWriteUpdatedAt) lastMerchantWriteUpdatedAt = committedStamp;
+            applyCloudMerchantsData(committedData, { force: true });
+          }
+        }
+        if (pendingMerchantOps.length > 0) {
+          isSavingMerchants = true;
+          if (ok) {
+            flushMerchantSaveQueue();
+          } else {
+            updateCloudStatusUI('Local Saved', false);
+            if (!merchantRetryTimer) {
+              merchantRetryTimer = setTimeout(() => {
+                merchantRetryTimer = null;
+                flushMerchantSaveQueue();
+              }, 3000);
+            }
+          }
+        } else {
+          isSavingMerchants = false;
+          if (ok) updateCloudStatusUI('Synced ✓', true);
+        }
+      }
+    }
+
+    function saveMerchants(data, opts = {}) {
       const orderedData = (data || []).map((item, idx) => ({
         ...item,
         credit: getMerchantCredit(item),
         order: idx
       }));
+      const prev = merchants;
+      const ops = computeMerchantOps(prev, orderedData, opts);
       merchants = orderedData;
 
       try {
@@ -1725,42 +1989,16 @@
       } catch (e) {}
       renderCreditAccounts();
       refreshCreditAccountModal();
+      updateAmountRangeHint();
 
-      isSavingMerchants = true;
+      if (ops.length === 0) return;
+      pendingMerchantOps.push(...ops);
+      savePendingMerchantOps();
+      merchantMutationSeq++;
       lastMerchantSaveAt = Date.now();
+      isSavingMerchants = true;
       updateCloudStatusUI('Syncing...', true);
-
-      if (useRestFallback || !currentUser) {
-        fetch(`${RTDB_URL}/artifacts/${appId}/public/data/merchants.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ list: orderedData, updatedAt: new Date().toISOString() })
-        })
-          .then((res) => {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            updateCloudStatusUI('Synced ✓', true);
-          })
-          .catch((err) => {
-            console.error('REST sync error:', err);
-            updateCloudStatusUI('Local Saved', false);
-          })
-          .finally(() => {
-            isSavingMerchants = false;
-          });
-        return;
-      }
-
-      const dbRef = ref(db, `artifacts/${appId}/public/data/merchants`);
-      set(dbRef, { list: orderedData, updatedAt: new Date().toISOString() })
-        .then(() => updateCloudStatusUI('Synced ✓', true))
-        .catch((err) => {
-          console.error('Error syncing payees to cloud:', err);
-          useRestFallback = true;
-          saveMerchants(orderedData);
-        })
-        .finally(() => {
-          isSavingMerchants = false;
-        });
+      if (!merchantSaveInFlight) flushMerchantSaveQueue();
     }
 
     function extractHistoryFromCloud(data) {
@@ -1771,6 +2009,75 @@
       // Nodes cleared by older builds may only contain updatedAt with no list key.
       if (data.updatedAt && !Object.prototype.hasOwnProperty.call(data, 'list')) return [];
       return null;
+    }
+
+    function historyTxTime(tx) {
+      const t = new Date(tx?.timestamp).getTime();
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function applyHistoryOpsToPayload(rawData, ops) {
+      let list = (extractHistoryFromCloud(rawData) || []).map(tx => ({ ...tx }));
+      let clearedAt = typeof rawData?.clearedAt === 'number' ? rawData.clearedAt : 0;
+      for (const op of ops) {
+        if (op.type === 'clear') {
+          clearedAt = Math.max(clearedAt, op.at);
+          list = list.filter(tx => historyTxTime(tx) > op.at);
+        } else if (op.type === 'delete') {
+          const ids = new Set(op.ids || []);
+          list = list.filter(tx => !ids.has(tx.id));
+        } else if (op.type === 'upsert' && op.tx) {
+          const tx = { ...op.tx };
+          const ts = historyTxTime(tx);
+          if (clearedAt && ts <= clearedAt) continue;
+          const idx = list.findIndex(item => item.id === tx.id);
+          if (idx >= 0) list[idx] = tx;
+          else list.unshift(tx);
+        }
+      }
+      list.sort((a, b) => historyTxTime(b) - historyTxTime(a));
+      let updatedAt = new Date().toISOString();
+      if (rawData && typeof rawData.updatedAt === 'string' && updatedAt <= rawData.updatedAt) {
+        const lastMs = Date.parse(rawData.updatedAt);
+        updatedAt = new Date((Number.isFinite(lastMs) ? lastMs : Date.now()) + 1).toISOString();
+      }
+      const payload = {
+        list,
+        empty: list.length === 0,
+        updatedAt
+      };
+      if (clearedAt) payload.clearedAt = clearedAt;
+      return payload;
+    }
+
+    function computeHistoryOps(prevList, nextList) {
+      const prev = Array.isArray(prevList) ? prevList : [];
+      const next = Array.isArray(nextList) ? nextList : [];
+      if (next.length === 0 && prev.length > 0) {
+        return [{ type: 'clear', at: Date.now() }];
+      }
+      const ops = [];
+      const prevById = new Map(prev.map(tx => [tx.id, tx]));
+      const nextById = new Map(next.map(tx => [tx.id, tx]));
+      const deletedIds = [];
+      for (const tx of prev) {
+        if (!nextById.has(tx.id)) deletedIds.push(tx.id);
+      }
+      if (deletedIds.length > 0) ops.push({ type: 'delete', ids: deletedIds });
+      for (const tx of next) {
+        const old = prevById.get(tx.id);
+        if (!old || JSON.stringify(old) !== JSON.stringify(tx)) {
+          ops.push({ type: 'upsert', tx: { ...tx } });
+        }
+      }
+      return ops;
+    }
+
+    function savePendingHistoryOps() {
+      try {
+        if (pendingHistoryOps.length > 0) localStorage.setItem(LOCAL_PENDING_HISTORY_KEY, JSON.stringify(pendingHistoryOps));
+        else localStorage.removeItem(LOCAL_PENDING_HISTORY_KEY);
+      } catch (e) {}
     }
 
     function shouldAcceptCloudHistory(data, fromRest = false) {
@@ -1785,19 +2092,19 @@
       if (!incomingUpdatedAt && (isSavingHistory || Date.now() - lastHistorySaveAt < 3000)) {
         return false;
       }
-      // REST polls started before a clear can land just after the PUT; ignore them briefly.
-      if (fromRest && Date.now() - lastHistorySaveAt < 3000 && incomingUpdatedAt !== lastHistoryWriteUpdatedAt) {
-        return false;
-      }
       return true;
     }
 
-    function applyCloudHistory(data, fromRest = false) {
-      if (!shouldAcceptCloudHistory(data, fromRest)) return false;
+    function applyCloudHistory(data, fromRest = false, opts = {}) {
       const list = extractHistoryFromCloud(data);
       if (list === null) return false;
+      if (!opts.force && !shouldAcceptCloudHistory(data, fromRest)) return false;
+      let merged = list;
+      if (pendingHistoryOps.length > 0) {
+        merged = applyHistoryOpsToPayload(data, pendingHistoryOps).list;
+      }
       const incomingUpdatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
-      historyLogs = list;
+      historyLogs = merged;
       if (incomingUpdatedAt) lastHistoryWriteUpdatedAt = incomingUpdatedAt;
       try {
         localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
@@ -1815,47 +2122,44 @@
 
     async function flushHistorySaveQueue() {
       if (historySaveInFlight) return;
-      if (!pendingHistoryPayload) {
+      if (pendingHistoryOps.length === 0) {
         isSavingHistory = false;
         return;
       }
-      const payload = pendingHistoryPayload;
-      pendingHistoryPayload = null;
+      const ops = pendingHistoryOps.slice();
       historySaveInFlight = true;
       isSavingHistory = true;
       let ok = false;
-
+      let committedData = null;
       try {
+        const url = `${RTDB_URL}/artifacts/${appId}/public/data/history.json`;
+        const fallbackBase = { list: historyLogs.map(tx => ({ ...tx })), empty: historyLogs.length === 0, updatedAt: lastHistoryWriteUpdatedAt };
         if (useRestFallback || !currentUser) {
-          const res = await fetch(`${RTDB_URL}/artifacts/${appId}/public/data/history.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          committedData = await restConditionalMerge(url, ops, applyHistoryOpsToPayload, fallbackBase);
         } else {
           try {
-            await set(ref(db, `artifacts/${appId}/public/data/history`), payload);
+            const result = await runTransaction(ref(db, `artifacts/${appId}/public/data/history`), (current) => applyHistoryOpsToPayload(current, ops));
+            committedData = result?.snapshot?.val?.() ?? null;
           } catch (sdkErr) {
             useRestFallback = true;
-            const res = await fetch(`${RTDB_URL}/artifacts/${appId}/public/data/history.json`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            committedData = await restConditionalMerge(url, ops, applyHistoryOpsToPayload, fallbackBase);
           }
         }
         ok = true;
       } catch (err) {
-        // Requeue the failed payload only if no newer local state replaced it.
-        if (!pendingHistoryPayload) pendingHistoryPayload = payload;
+        console.error('REST sync error:', err);
       } finally {
         historySaveInFlight = false;
-        if (pendingHistoryPayload) {
+        if (ok) {
+          pendingHistoryOps.splice(0, ops.length);
+          savePendingHistoryOps();
+          if (committedData && extractHistoryFromCloud(committedData) !== null) {
+            applyCloudHistory(committedData, false, { force: true });
+          }
+        }
+        if (pendingHistoryOps.length > 0) {
           isSavingHistory = true;
           if (ok) {
-            // A newer state was saved while this write was in flight: send it now, in order.
             flushHistorySaveQueue();
           } else {
             updateCloudStatusUI('Local Saved', false);
@@ -1874,32 +2178,54 @@
     }
 
     function saveHistory(logs) {
-      historyLogs = Array.isArray(logs) ? logs : [];
-      let updatedAt = new Date().toISOString();
-      if (lastHistoryWriteUpdatedAt && updatedAt <= lastHistoryWriteUpdatedAt) {
-        const lastMs = Date.parse(lastHistoryWriteUpdatedAt);
-        updatedAt = new Date((Number.isFinite(lastMs) ? lastMs : Date.now()) + 1).toISOString();
-      }
-      const payload = {
-        list: historyLogs,
-        empty: historyLogs.length === 0,
-        updatedAt
-      };
-      lastHistoryWriteUpdatedAt = updatedAt;
-      lastHistorySaveAt = Date.now();
-      pendingHistoryPayload = payload;
-      isSavingHistory = true;
-      if (historyRetryTimer) {
-        clearTimeout(historyRetryTimer);
-        historyRetryTimer = null;
-      }
+      const prev = historyLogs;
+      const next = Array.isArray(logs) ? logs : [];
+      const ops = computeHistoryOps(prev, next);
+      historyLogs = next;
       try {
         localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(historyLogs));
       } catch (e) {}
       refreshCreditAccountModal();
 
+      if (ops.length === 0) return;
+      pendingHistoryOps.push(...ops);
+      savePendingHistoryOps();
+      historyMutationSeq++;
+      lastHistorySaveAt = Date.now();
+      const stamp = new Date().toISOString();
+      lastHistoryWriteUpdatedAt = (lastHistoryWriteUpdatedAt && stamp <= lastHistoryWriteUpdatedAt)
+        ? new Date(Date.parse(lastHistoryWriteUpdatedAt) + 1).toISOString()
+        : stamp;
+      isSavingHistory = true;
+      if (historyRetryTimer) {
+        clearTimeout(historyRetryTimer);
+        historyRetryTimer = null;
+      }
       updateCloudStatusUI('Syncing...', true);
       if (!historySaveInFlight) flushHistorySaveQueue();
+    }
+
+    function loadPendingSyncOps() {
+      try {
+        const mOps = JSON.parse(localStorage.getItem(LOCAL_PENDING_MERCHANTS_KEY) || '[]');
+        if (Array.isArray(mOps)) pendingMerchantOps = mOps;
+      } catch (e) {}
+      try {
+        const hOps = JSON.parse(localStorage.getItem(LOCAL_PENDING_HISTORY_KEY) || '[]');
+        if (Array.isArray(hOps)) pendingHistoryOps = hOps;
+      } catch (e) {}
+    }
+
+    function resumePendingSyncOps() {
+      loadPendingSyncOps();
+      if (pendingMerchantOps.length > 0) {
+        isSavingMerchants = true;
+        if (!merchantSaveInFlight) flushMerchantSaveQueue();
+      }
+      if (pendingHistoryOps.length > 0) {
+        isSavingHistory = true;
+        if (!historySaveInFlight) flushHistorySaveQueue();
+      }
     }
 
     function loadHistory() {
@@ -2312,6 +2638,40 @@
       return entries;
     }
 
+    function getMerchantAmountRange(m) {
+      const parseLimit = (val) => {
+        if (val === '' || val === null || val === undefined) return null;
+        const n = Number(val);
+        return Number.isFinite(n) && n >= 0 ? roundMoney(n) : null;
+      };
+      const min = parseLimit(m?.minAmount);
+      const max = parseLimit(m?.maxAmount);
+      return { min: min !== null && min >= 0 ? min : null, max: max !== null && max > 0 ? max : null };
+    }
+
+    function formatAmountRangeText(range) {
+      const { min, max } = range;
+      if (min !== null && max !== null) return `₹${min.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} – ₹${max.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (min !== null) return `Min ₹${min.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (no max)`;
+      if (max !== null) return `Up to ₹${max.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      return 'No limit';
+    }
+
+    function updateAmountRangeHint() {
+      const hintEl = document.getElementById('amountRangeHint');
+      const textEl = document.getElementById('amountRangeHintText');
+      if (!hintEl || !textEl) return;
+      const m = merchants.find(item => item.id === selectedMerchantId);
+      if (!m) {
+        hintEl.classList.add('hidden');
+        textEl.textContent = '';
+        return;
+      }
+      const range = getMerchantAmountRange(m);
+      textEl.textContent = formatAmountRangeText(range);
+      hintEl.classList.remove('hidden');
+    }
+
     function renderCreditAccounts() {
       const listEl = document.getElementById('creditAccountsList');
       if (!listEl) return;
@@ -2322,6 +2682,7 @@
             No UPI credit accounts yet. Tap <strong>+</strong> to add one with an opening balance.
           </div>
         `;
+        updateAmountRangeHint();
         return;
       }
 
@@ -2346,6 +2707,7 @@
           </div>
         `;
       }).join('');
+      updateAmountRangeHint();
     }
 
     function getCreditDeductionsForMerchant(merchantId) {
@@ -2463,11 +2825,81 @@
       closeModalById('creditAccountModal', 'creditAccountModalCard');
     };
 
+    function updateEditCreditCalculated(current, exactValue, addValue) {
+      const calcEl = document.getElementById('editCreditCalculatedValue');
+      const noteEl = document.getElementById('editCreditCalculationNote');
+      const value = Number.isFinite(exactValue) ? exactValue : current;
+      if (calcEl) {
+        calcEl.textContent = formatCredit(value);
+        calcEl.className = `block text-2xl font-black font-mono mt-0.5 break-all ${value < 0 ? 'text-red-500' : 'text-emerald-500'}`;
+      }
+      if (noteEl) {
+        const add = Number.isFinite(addValue) ? addValue : 0;
+        noteEl.textContent = `${formatCredit(current)} ${add < 0 ? '−' : '+'} ${formatCredit(Math.abs(add))} = ${formatCredit(value)}`;
+      }
+    }
+
+    window.updateEditCreditRangePreview = function () {
+      const minRaw = (document.getElementById('editCreditMinInput')?.value ?? '').trim();
+      const maxRaw = (document.getElementById('editCreditMaxInput')?.value ?? '').trim();
+      const previewEl = document.getElementById('editCreditRangePreview');
+      if (!previewEl) return;
+      const min = minRaw !== '' && Number.isFinite(Number(minRaw)) && Number(minRaw) >= 0 ? roundMoney(Number(minRaw)) : null;
+      const max = maxRaw !== '' && Number.isFinite(Number(maxRaw)) && Number(maxRaw) > 0 ? roundMoney(Number(maxRaw)) : null;
+      if (min !== null && max !== null && min > max) {
+        previewEl.textContent = 'Min > Max';
+        previewEl.className = 'text-[10px] font-mono font-bold text-red-500';
+        return;
+      }
+      previewEl.textContent = formatAmountRangeText({ min, max });
+      previewEl.className = 'text-[10px] font-mono font-bold theme-accent-text';
+    };
+
+    window.syncEditCreditFields = function (source) {
+      const m = merchants.find(item => item.id === editingCreditMerchantId);
+      if (!m) return;
+      editingCreditCreditMode = source === 'add' ? 'add' : 'exact';
+      const current = getMerchantCredit(m);
+      const exactInput = document.getElementById('editCreditInput');
+      const addInput = document.getElementById('editCreditAddInput');
+      if (!exactInput || !addInput) return;
+
+      if (source === 'add') {
+        const addRaw = addInput.value.trim();
+        if (addRaw === '') {
+          exactInput.value = String(current);
+        } else {
+          const addVal = Number(addRaw);
+          if (Number.isFinite(addVal)) {
+            exactInput.value = String(roundMoney(current + addVal));
+          }
+        }
+      } else if (source === 'exact') {
+        const exactRaw = exactInput.value.trim();
+        if (exactRaw === '') {
+          addInput.value = '';
+        } else {
+          const exactVal = Number(exactRaw);
+          if (Number.isFinite(exactVal)) {
+            const diff = roundMoney(exactVal - current);
+            addInput.value = diff === 0 ? '' : String(diff);
+          }
+        }
+      }
+
+      const exactRaw = exactInput.value.trim();
+      const addRaw = addInput.value.trim();
+      const exactVal = exactRaw !== '' && Number.isFinite(Number(exactRaw)) ? roundMoney(Number(exactRaw)) : current;
+      const addVal = addRaw !== '' && Number.isFinite(Number(addRaw)) ? roundMoney(Number(addRaw)) : 0;
+      updateEditCreditCalculated(current, exactVal, addVal);
+    };
+
     window.openEditCreditModal = function (id) {
       const targetId = id || openCreditAccountId;
       const m = merchants.find(item => item.id === targetId);
       if (!m) return;
       editingCreditMerchantId = m.id;
+      editingCreditCreditMode = 'exact';
       const credit = getMerchantCredit(m);
       const payeeEl = document.getElementById('editCreditModalPayee');
       if (payeeEl) payeeEl.textContent = `${m.name} (${m.upi})`;
@@ -2478,6 +2910,15 @@
       }
       const input = document.getElementById('editCreditInput');
       if (input) input.value = String(credit);
+      const addInput = document.getElementById('editCreditAddInput');
+      if (addInput) addInput.value = '';
+      const range = getMerchantAmountRange(m);
+      const minInput = document.getElementById('editCreditMinInput');
+      if (minInput) minInput.value = range.min !== null ? String(range.min) : '';
+      const maxInput = document.getElementById('editCreditMaxInput');
+      if (maxInput) maxInput.value = range.max !== null ? String(range.max) : '';
+      updateEditCreditCalculated(credit, credit, 0);
+      window.updateEditCreditRangePreview();
       openModalById('editCreditModal', 'editCreditModalCard');
       setTimeout(() => {
         const inp = document.getElementById('editCreditInput');
@@ -2510,15 +2951,60 @@
         return;
       }
       const newCredit = roundMoney(numeric);
+
+      const parseLimitInput = (elId, label) => {
+        const el = document.getElementById(elId);
+        const val = (el?.value ?? '').trim();
+        if (val === '') return { ok: true, value: null };
+        const n = Number(val);
+        if (!Number.isFinite(n)) {
+          showToast(`⚠️ Enter a valid ${label}`);
+          if (el) el.focus();
+          return { ok: false, value: null };
+        }
+        return { ok: true, value: roundMoney(n) };
+      };
+      const minParsed = parseLimitInput('editCreditMinInput', 'minimum amount');
+      if (!minParsed.ok) return;
+      const maxParsed = parseLimitInput('editCreditMaxInput', 'maximum amount');
+      if (!maxParsed.ok) return;
+      if (minParsed.value !== null && minParsed.value < 0) {
+        showToast('⚠️ Minimum amount cannot be negative');
+        document.getElementById('editCreditMinInput')?.focus();
+        return;
+      }
+      if (maxParsed.value !== null && maxParsed.value <= 0) {
+        showToast('⚠️ Maximum amount must be greater than ₹0');
+        document.getElementById('editCreditMaxInput')?.focus();
+        return;
+      }
+      if (minParsed.value !== null && maxParsed.value !== null && minParsed.value > maxParsed.value) {
+        showToast('⚠️ Minimum amount cannot exceed maximum amount');
+        document.getElementById('editCreditMinInput')?.focus();
+        return;
+      }
+      const newMin = minParsed.value;
+      const newMax = maxParsed.value;
+      const prevRange = getMerchantAmountRange(m);
+      const rangeChanged = prevRange.min !== newMin || prevRange.max !== newMax;
       const oldCredit = getMerchantCredit(m);
-      if (newCredit === oldCredit) {
+      if (newCredit === oldCredit && !rangeChanged) {
         window.closeEditCreditModal();
         showToast('ℹ️ Credit balance unchanged');
         return;
       }
-      saveMerchants(merchants.map(item => item.id === id ? { ...item, credit: newCredit } : item));
+      const updatedMerchant = { ...m, credit: newCredit };
+      if (newMin === null) delete updatedMerchant.minAmount; else updatedMerchant.minAmount = newMin;
+      if (newMax === null) delete updatedMerchant.maxAmount; else updatedMerchant.maxAmount = newMax;
+      const saveOpts = (editingCreditCreditMode !== 'add' && newCredit !== oldCredit) ? { exactCreditIds: [id] } : {};
+      saveMerchants(merchants.map(item => item.id === id ? updatedMerchant : item), saveOpts);
+      updateAmountRangeHint();
       window.closeEditCreditModal();
-      showToast(`✅ ${m.name}: credit ${formatCredit(oldCredit)} → ${formatCredit(newCredit)}`);
+      if (newCredit !== oldCredit) {
+        showToast(`✅ ${m.name}: credit ${formatCredit(oldCredit)} → ${formatCredit(newCredit)}`);
+      } else {
+        showToast(`✅ ${m.name}: QR amount range updated (${formatAmountRangeText({ min: newMin, max: newMax })})`);
+      }
       playBeep();
     };
 
@@ -2580,6 +3066,7 @@
 
       renderMerchantList(document.getElementById('merchantSearch')?.value || '');
       renderCreditAccounts();
+      updateAmountRangeHint();
       refreshCreditAccountModal();
       playBeep();
 
@@ -2831,27 +3318,39 @@
           if (file.name.endsWith('.json')) {
             const parsed = JSON.parse(text);
             if (Array.isArray(parsed)) {
-              imported = parsed.filter(item => item && item.upi && item.name).map((item, i) => ({
-                id: item.id || ('m_' + Date.now() + '_' + i),
-                name: String(item.name),
-                upi: String(item.upi),
-                phone: String(item.phone || ''),
-                credit: Number.isFinite(Number(item.credit)) ? roundMoney(Number(item.credit)) : 0,
-                order: merchants.length + i
-              }));
+              imported = parsed.filter(item => item && item.upi && item.name).map((item, i) => {
+                const entry = {
+                  id: item.id || ('m_' + Date.now() + '_' + i),
+                  name: String(item.name),
+                  upi: String(item.upi),
+                  phone: String(item.phone || ''),
+                  credit: Number.isFinite(Number(item.credit)) ? roundMoney(Number(item.credit)) : 0,
+                  order: merchants.length + i
+                };
+                if (item.minAmount !== '' && item.minAmount !== null && item.minAmount !== undefined && Number.isFinite(Number(item.minAmount)) && Number(item.minAmount) >= 0) {
+                  entry.minAmount = roundMoney(Number(item.minAmount));
+                }
+                if (item.maxAmount !== '' && item.maxAmount !== null && item.maxAmount !== undefined && Number.isFinite(Number(item.maxAmount)) && Number(item.maxAmount) > 0) {
+                  entry.maxAmount = roundMoney(Number(item.maxAmount));
+                }
+                return entry;
+              });
             }
           } else {
             text.split(/\r?\n/).forEach((line, i) => {
               const cols = line.split(',').map(s => s.trim());
               if (cols.length >= 2 && cols[0].includes('@')) {
-                imported.push({
+                const entry = {
                   id: 'm_' + Date.now() + '_' + i,
                   upi: cols[0],
                   name: cols[1],
                   phone: cols[2] || '',
                   credit: 0,
                   order: merchants.length + i
-                });
+                };
+                if (cols[3] !== undefined && cols[3] !== '' && Number.isFinite(Number(cols[3])) && Number(cols[3]) >= 0) entry.minAmount = roundMoney(Number(cols[3]));
+                if (cols[4] !== undefined && cols[4] !== '' && Number.isFinite(Number(cols[4])) && Number(cols[4]) > 0) entry.maxAmount = roundMoney(Number(cols[4]));
+                imported.push(entry);
               }
             });
           }
@@ -3027,12 +3526,26 @@
       const numericAmount = parseFloat(currentAmountStr);
       const errEl = document.getElementById('amountError');
       if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-        if (errEl) errEl.classList.remove('hidden');
+        if (errEl) {
+          errEl.textContent = '⚠️ Please enter a valid amount greater than ₹0';
+          errEl.classList.remove('hidden');
+        }
         showToast('⚠️ Enter an amount greater than ₹0');
         return;
       }
+      const qrRange = getMerchantAmountRange(merchant);
+      const qrAmountCandidate = roundMoney(numericAmount);
+      if ((qrRange.min !== null && qrAmountCandidate < qrRange.min) || (qrRange.max !== null && qrAmountCandidate > qrRange.max)) {
+        const rangeText = formatAmountRangeText(qrRange);
+        if (errEl) {
+          errEl.textContent = `⚠️ Allowed range: ${rangeText}`;
+          errEl.classList.remove('hidden');
+        }
+        showToast(`⚠️ Amount must be within ${rangeText} for ${merchant.name}`);
+        return;
+      }
       if (errEl) errEl.classList.add('hidden');
-      const qrAmount = roundMoney(numericAmount);
+      const qrAmount = qrAmountCandidate;
 
       const now = new Date();
       const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -3079,7 +3592,7 @@
       }
 
       const logEntry = {
-        id: 'tx_' + Date.now(),
+        id: createUniqueTxId(),
         merchantId: merchant.id,
         merchantName: merchant.name,
         merchantUpi: merchant.upi,
@@ -3166,7 +3679,7 @@
 
         ctx.fillStyle = '#64748b';
         ctx.font = '18px Inter, sans-serif';
-        ctx.fillText('Generated via Paypulse v12.1 POS Terminal', 360, 880);
+        ctx.fillText('Generated via Paypulse v13.0 POS Terminal', 360, 880);
 
         resolve(canvas);
       });
@@ -3383,7 +3896,7 @@
 
         // Footer
         ctx.font = '16px Inter, sans-serif';
-        ctx.fillText('Paypulse v12.1 POS Terminal', width / 2, 602);
+        ctx.fillText('Paypulse v13.0 POS Terminal', width / 2, 602);
 
         // Convert canvas RGBA pixels to 1-bit monochrome ESC/POS GS v 0 raster command
         const imgData = ctx.getImageData(0, 0, width, height).data;
@@ -3473,7 +3986,7 @@
             <div class="amt">INR ${Number(lastGeneratedQrData.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div class="sub">Scan with GPay / PhonePe / Paytm / Any UPI</div>
             <div class="dash"></div>
-            <div class="foot">Paypulse v12.1 POS Terminal</div>
+            <div class="foot">Paypulse v13.0 POS Terminal</div>
             <script>
               window.onload = function () {
                 setTimeout(function () {
@@ -4298,7 +4811,7 @@
       ctx.fillStyle = '#64748b';
       ctx.font = '16px Inter, sans-serif';
       const extraNote = items.length > displayItems.length ? ` (Showing latest ${displayItems.length} of ${items.length})` : '';
-      ctx.fillText(`Paypulse v12.1 POS Terminal${extraNote}`, canvas.width / 2, canvas.height - 46);
+      ctx.fillText(`Paypulse v13.0 POS Terminal${extraNote}`, canvas.width / 2, canvas.height - 46);
 
       return canvas;
     }
@@ -4441,7 +4954,7 @@
       try {
         const manifest = {
           id: 'paypulse-pos-v12c',
-          name: 'Paypulse v12.1 POS Terminal',
+          name: 'Paypulse v13.0 POS Terminal',
           short_name: 'Paypulse',
           start_url: window.location.href,
           display: 'standalone',
@@ -4470,20 +4983,11 @@
 
         if (mRes.ok) {
           const mData = await mRes.json();
-          if (!isSavingMerchants && (Date.now() - lastMerchantSaveAt > 3000)) {
-            if (mData && Array.isArray(mData.list)) {
-              merchants = normalizeMerchantOrder(mData.list);
-              try {
-                localStorage.setItem(LOCAL_MERCHANTS_KEY, JSON.stringify(merchants));
-              } catch (e) {}
-            } else if (merchants.length === 0) {
-              merchants = normalizeMerchantOrder(DEFAULT_MERCHANTS);
-              saveMerchants(merchants);
-            }
-            renderMerchantList(document.getElementById('merchantSearch')?.value || '');
-            renderCreditAccounts();
-            refreshCreditAccountModal();
-            populateHistoryUpiFilter();
+          if (extractMerchantsFromCloud(mData) !== null) {
+            applyCloudMerchantsData(mData);
+          } else if (merchants.length === 0 && pendingMerchantOps.length === 0) {
+            merchants = normalizeMerchantOrder(DEFAULT_MERCHANTS);
+            saveMerchants(merchants, { forceUpsertAll: true });
           }
         }
 
@@ -4530,19 +5034,18 @@
       if (unsubMerchants) unsubMerchants();
       unsubMerchants = onValue(merchantsRef, (snapshot) => {
         if (isSavingMerchants) return;
-        if (snapshot.exists() && Array.isArray(snapshot.val().list)) {
-          merchants = normalizeMerchantOrder(snapshot.val().list);
-          try {
-            localStorage.setItem(LOCAL_MERCHANTS_KEY, JSON.stringify(merchants));
-          } catch (e) {}
-        } else {
+        const data = snapshot.exists() ? snapshot.val() : null;
+        if (data && extractMerchantsFromCloud(data) !== null) {
+          applyCloudMerchantsData(data);
+        } else if (merchants.length === 0 && pendingMerchantOps.length === 0) {
           merchants = normalizeMerchantOrder(DEFAULT_MERCHANTS);
-          saveMerchants(merchants);
+          saveMerchants(merchants, { forceUpsertAll: true });
         }
         renderMerchantList(document.getElementById('merchantSearch')?.value || '');
         renderCreditAccounts();
         refreshCreditAccountModal();
         populateHistoryUpiFilter();
+        updateAmountRangeHint();
         updateCloudStatusUI('Synced ✓', true);
       }, () => {
         useRestFallback = true;
@@ -4614,6 +5117,7 @@
         onAuthStateChanged(auth, (user) => {
           currentUser = user;
           attachRealtimeListeners();
+          resumePendingSyncOps();
         });
         try {
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -4624,10 +5128,12 @@
         } catch (err) {
           useRestFallback = true;
           attachRealtimeListeners();
+          resumePendingSyncOps();
         }
       } else {
         useRestFallback = true;
         attachRealtimeListeners();
+        resumePendingSyncOps();
       }
     }
 
